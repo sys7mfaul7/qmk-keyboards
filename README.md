@@ -1,6 +1,6 @@
 # qmk-keyboards
 
-Shawn Tolley's QMK and Vial keymaps, built in GitHub Actions.
+My personal QMK and Vial keymaps, built in GitHub Actions.
 
 This is a [QMK userspace](https://github.com/qmk/qmk_userspace) repository: only keymaps, a small keyboard patch, layouts, and CI live here — not a fork of `qmk_firmware`. Pushing to `main` (or a `v*` tag) builds left and right UF2s for each firmware flavor and attaches them to a GitHub Release.
 
@@ -20,7 +20,7 @@ qmk.json                                             # QMK userspace build targe
 
 ## Firmware flavors (Lulu)
 
-The Lulu is a socketed Lily58/Lulu kit PCB with a Pro Micro-footprint RP2040 (treated as a Boardsource Blok). Target: `boardsource/lulu/avr` with `CONVERT_TO=blok`.
+Lulu is a socketed Lily58/Lulu kit PCB with a Pro Micro-footprint RP2040 (treated as a Boardsource Blok). Target: `boardsource/lulu/avr` with `CONVERT_TO=blok`.
 
 | Artifact | What it is |
 |---|---|
