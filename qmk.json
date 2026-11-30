@@ -1,0 +1,25 @@
+{
+    "userspace_version": "1.1",
+    "build_targets": [
+        [
+            "boardsource/lulu/avr",
+            "shawn_iris",
+            {
+                "CONVERT_TO": "blok",
+                "SHAWN_OLED": "yes",
+                "EXTRAFLAGS": "-DINIT_EE_HANDS_LEFT",
+                "TARGET": "lulu_qmk_oled_ssd1306_left"
+            }
+        ],
+        [
+            "boardsource/lulu/avr",
+            "shawn_iris",
+            {
+                "CONVERT_TO": "blok",
+                "SHAWN_OLED": "yes",
+                "EXTRAFLAGS": "-DINIT_EE_HANDS_RIGHT",
+                "TARGET": "lulu_qmk_oled_ssd1306_right"
+            }
+        ]
+    ]
+}

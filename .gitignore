@@ -1,0 +1,21 @@
+# Junk files
+*.bak
+*.swp
+*~
+.DS_Store
+._*
+
+# Firmware files (CI uploads these as artifacts / releases)
+*.hex
+*.bin
+*.uf2
+
+# Local checkouts of QMK / Vial-QMK (never vendor these trees)
+/qmk_firmware/
+/vial-qmk/
+.build/
+
+# clangd / tooling
+compile_commands.json
+.clangd/
+.cache/

@@ -1,0 +1,6 @@
+--- a/keyboards/boardsource/lulu/avr/rules.mk
++++ b/keyboards/boardsource/lulu/avr/rules.mk
+@@ -1 +1,2 @@
+-SRC += lib/oled.c
++# lib/oled.c only builds when the OLED driver is enabled (lazy expansion: OLED_ENABLE is final by then)
++SRC += $(if $(filter yes,$(strip $(OLED_ENABLE))),lib/oled.c)

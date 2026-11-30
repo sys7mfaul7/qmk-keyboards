@@ -1,0 +1,15 @@
+SPDX-License-Identifier: GPL-2.0-or-later
+
+Copyright (C) 2026 Shawn Tolley
+
+This repository's original keymaps, OLED UI, patches, build scripts, and
+documentation are licensed under the GNU General Public License, version 2
+or (at your option) any later version.
+
+QMK Firmware (https://github.com/qmk/qmk_firmware) and Vial-QMK
+(https://github.com/vial-kb/vial-qmk) are separate projects with their own
+licenses. This repository vendors only keymaps, a small keyboard patch, and
+CI/scripts — not those source trees.
+
+See https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html for the full
+text of GPL-2.0.
