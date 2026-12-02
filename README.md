@@ -4,7 +4,7 @@ My personal QMK and Vial keymaps, built in GitHub Actions.
 
 This is a [QMK userspace](https://github.com/qmk/qmk_userspace) repository: only keymaps, a small keyboard patch, layouts, and CI live here — not a fork of `qmk_firmware`. Pushing to `main` (or a `v*` tag) builds left and right UF2s for each firmware flavor and attaches them to a GitHub Release.
 
-**Lulu is first.** The Keebio Iris Rev. 6b is built too (Vial, same layout as the Lulu); other Iris boards will be added as layouts are provided. See [keyboards/keebio/iris/README.md](keyboards/keebio/iris/README.md). Iris boards are never flashed by automation: CI only builds files.
+**Lulu is first.** The Keebio Iris Rev. 6b and Rev. 8 are built too (Vial, same layout as the Lulu); other Iris boards will be added as layouts are provided. See [keyboards/keebio/iris/README.md](keyboards/keebio/iris/README.md). Iris boards are never flashed by automation: CI only builds files.
 
 ## What's in the repo
 

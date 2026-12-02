@@ -69,3 +69,22 @@ Not done by CI or by any agent. Flash each half separately (both must run this f
    ```
 4. Repeat for the other half.
 5. Open Vial. Optionally File → Load `layouts/iris/keebio_iris_rev6b_shawn_lulu_20261202.vil` (same layout as the compiled default).
+
+
+## Iris Rev. 8 (Vial, RP2040)
+
+Same layout and settings as the Rev. 6b 5-layer build (branch `iris-rev6b-qmk-settings-cyan`), built from `keymaps/shawn_rev8_vial/`. Build only: CI never flashes a board.
+
+- **One UF2 for both halves.** Rev. 8 reads handedness from the PCB (`SPLIT_HAND_PIN` GP4 in `keyboard.json`), so there is no `EE_HANDS` and no left/right file. Flash the same file to each half.
+- Artifact `Firmware-Iris-rev8` (`keebio_iris_rev8_vial_cyan.uf2`), built from the pinned vial-qmk commit with no patches. The Rev. 6b EEPROM-check patch is not needed on RP2040.
+- Layers, tap defaults (TT 200, Quick Tap 200, no permissive/retro/flow/chordal), NKRO on by default, mouse keys on layer 3, QMK Settings tab, no macros, solid cyan default with underglow off: identical to the 6b build. `keymap_layers_5.inc` is a copy of the 6b one; keep them in sync.
+- Rev. 6b and Rev. 8 have identical `LAYOUT` macros and matrix, so every key position maps to the same physical key. The LED chain differs (Rev. 8 interleaves the 6 underglow LEDs per half with the key LEDs, defined in `keyboard.json`); the firmware finds underglow by `LED_FLAG_UNDERGLOW`, not by index.
+- Encoders are off (the Rev. 8 PCB supports two; `ENCODER_ENABLE = no`).
+- Own Vial UID and USB PID (0x8256) so Vial keeps its layouts separate from the 6b.
+- RGB effects: Solid color (default), Alphas/Mods, Gradient up/down, Gradient left/right, Breathing, Cycle all, Cycle left/right, Cycle up/down, Cycle out/in, Cycle pinwheel, Cycle spiral, Rainbow moving chevron, Raindrops, Hue breathing, Hue pendulum, Hue wave, Typing heatmap, Digital rain, Solid reactive (simple, standard, wide, multiwide, cross, multicross, nexus, multinexus), Splash, Multisplash, Solid splash, Solid multisplash.
+
+### Bootloader (RP2040 UF2, `RPI-RP2` drive)
+
+- Reset button on the PCB: double-tap it (the firmware also uses double-tap reset). Or hold BOOT while plugging in USB.
+- From the firmware: `QK_BOOT` is on layer 1 left-outer thumb (hold Space, then left Alt) and layer 2 right-outer thumb (hold Backspace, then right Alt). It resets the half that is plugged into USB.
+- Flash one half at a time with USB plugged into that half. Never plug or unplug the TRRS cable while USB is connected.

@@ -137,9 +137,47 @@ jobs:
           path: keebio_iris_rev6b_vial_shawn_lulu.hex
           if-no-files-found: error
 
+  iris-rev8:
+    name: Iris Rev 8 (Vial, RP2040)
+    runs-on: ubuntu-latest
+    container: ghcr.io/qmk/qmk_cli:latest
+    steps:
+      - name: Checkout userspace
+        uses: actions/checkout@v6
+
+      - name: Checkout vial-qmk
+        uses: actions/checkout@v6
+        with:
+          repository: vial-kb/vial-qmk
+          ref: dd43959ae5c08d8a28d38a1acf7b04e86b14a344
+          path: vial-qmk
+          submodules: recursive
+
+      - name: Install QMK CLI dependencies
+        run: pip install -r vial-qmk/requirements.txt
+
+      - name: Configure QMK CLI
+        run: qmk config user.qmk_home="${GITHUB_WORKSPACE}/vial-qmk"
+
+      - name: Install Iris Rev 8 keymap
+        run: |
+          mkdir -p vial-qmk/keyboards/keebio/iris/keymaps/shawn_rev8_vial
+          cp -a keyboards/keebio/iris/keymaps/shawn_rev8_vial/. \
+            vial-qmk/keyboards/keebio/iris/keymaps/shawn_rev8_vial/
+
+      - name: Build Iris Rev 8 UF2 (build only, never flashes)
+        run: bash scripts/ci-build-iris-rev8.sh
+
+      - name: Upload Iris Rev 8 firmware
+        uses: actions/upload-artifact@v7
+        with:
+          name: Firmware-Iris-rev8
+          path: keebio_iris_rev8_vial_cyan.uf2
+          if-no-files-found: error
+
   release:
     name: Publish release
-    needs: [qmk, vial, iris]
+    needs: [qmk, vial, iris, iris-rev8]
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))
     runs-on: ubuntu-latest
     permissions:
