@@ -9,6 +9,8 @@ Layouts and keymaps for the Keebio Iris family. **Flashing is always done by han
 
 ## Rev. 6b: `shawn_lulu_vial`
 
+This branch also has a **candidate** firmware with Vial QMK Settings, solid cyan, underglow off, and NKRO on: see [CANDIDATE-qmk-settings.md](CANDIDATE-qmk-settings.md). It needs 7 layers and drops mouse keys. Not on `main`, and nothing flashes a keyboard automatically.
+
 - **Target:** `keebio/iris/rev6` (vial-qmk calls it "Iris Rev. 6b", USB `CB10:6456`), keymap `shawn_lulu_vial`.
 - **Layout:** identical to the live Boardsource Lulu layout (`layouts/lulu/*.vil`, same 10x6 matrix) except the Iris has 3 thumb keys per side instead of 4. The Lulu's extra outer thumb keys (matrix 4,1 and 9,1; LGUI/RGUI on the base layer, transparent or unused on every other layer) are dropped, nothing else moves. Left thumbs, outer to inner: `Alt`, `Shift`, `LT(1, Space)`. Right thumbs, inner to outer: `LT(2, Backspace)`, `Shift`, `Alt`. The inner pair above the thumbs is `Esc` (left) and `Enter` (right); both are `QK_BOOT` on layer 7. GUI is still on the home row via `LGUI_T(\)` and `RGUI_T(')`.
 - **Layers:** 8 (all editable in Vial). `keymap_layers.inc` is generated from the Lulu `.vil` by `scripts/iris-vil-to-keymap.py`; do not hand-edit it.

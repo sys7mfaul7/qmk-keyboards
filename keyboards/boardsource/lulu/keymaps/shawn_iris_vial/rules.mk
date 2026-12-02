@@ -5,6 +5,7 @@ VIALRGB_ENABLE = yes          # live RGB matrix effect / hue / sat / val / speed
 ENCODER_ENABLE = yes
 ENCODER_MAP_ENABLE = yes      # encoders editable in Vial
 RGB_MATRIX_ENABLE = yes
+NKRO_ENABLE = yes            # on by default via NKRO_DEFAULT_ON; toggle keys still work
 
 
 # I2C OLED: build with -e SHAWN_OLED=yes (default off)

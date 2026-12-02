@@ -9,32 +9,37 @@
 /* unlock: hold the two top-left keys of the LEFT half (matrix 0,0 and 0,1) while clicking "Unlock" in Vial */
 #define VIAL_UNLOCK_COMBO_ROWS { 0, 0 }
 #define VIAL_UNLOCK_COMBO_COLS { 0, 1 }
-#define DYNAMIC_KEYMAP_LAYER_COUNT 8
-/* EEPROM budget (ATmega32U4 = 1024 B): 37 eeconfig + 4 VIA + 8 layers x 120 B = 1001, leaving 23 B for Vial macros.
-   Stock vial-qmk refuses < 100 B; patches/vial-qmk-macro-eeprom-min-size.patch makes that minimum overridable. */
-#define DYNAMIC_KEYMAP_MACRO_EEPROM_MIN_SIZE 16
 
-/* ---- Split sync: layer state (both halves tint underglow per layer) and matrix mirror (typing heatmap on both halves) ---- */
+/* 8 layers + QMK Settings cannot fit EEPROM (41 + 960 + 40 = 1041 > 1024, 17 over even with 0 macros).
+   7 layers: 41 + 840 + 40 = 921, leaving 103 B for macros (stock 100-byte minimum is OK, no EEPROM patch required).
+   Layer 7 (RGB/sys) is dropped from the compiled map; MO(7)/TG(7) become QK_BOOT (see keymap_layers_7.inc). */
+#define DYNAMIC_KEYMAP_LAYER_COUNT 7
+
+/* Sync layer state so LT/MO on one half is visible on the other. */
 #define SPLIT_LAYER_STATE_ENABLE
-#define SPLIT_TRANSPORT_MIRROR
 
-/* ---- Tap-hold, same as the live Lulu (these are Vial QMK Settings there) ---- */
-#define TAPPING_TERM 140
-#define QUICK_TAP_TERM 100
-#define FLOW_TAP_TERM 40
-#define PERMISSIVE_HOLD
-#define RETRO_TAPPING
-/* Chordal Hold: off (no CHORDAL_HOLD define) */
+/* ---- Tap-hold defaults: match the old native QMK Iris (Configurator / stock QMK).
+   TAPPING_TERM 200, Quick Tap = TAPPING_TERM, no Permissive Hold, no Retro Tapping,
+   no Flow Tap, no Chordal Hold. The live Lulu Vial .vil (TT 140, Retro on, Flow 40,
+   Permissive on) is what made Space feel like it "sticks" and needed a deliberate
+   tap; Retro Tapping also emits Space on a layer-hold release with no other key.
+   With QMK_SETTINGS these are first-boot defaults (see keymap.c). ---- */
+#define TAPPING_TERM 200
+/* QUICK_TAP_TERM defaults to TAPPING_TERM (200). Do not define PERMISSIVE_HOLD,
+   RETRO_TAPPING, CHORDAL_HOLD, or FLOW_TAP_TERM. */
 
-/* ---- RGB matrix: Matrix-green defaults ---- */
+/* NKRO compiled in and on at first boot; NK_TOGG / NK_ON / NK_OFF on the layout still work. */
+#define NKRO_DEFAULT_ON true
+
+/* ---- RGB matrix: per-key only, solid cyan. Underglow is forced off in keymap.c. ---- */
 #define RGB_MATRIX_DEFAULT_ON true
-#define RGB_MATRIX_DEFAULT_MODE RGB_MATRIX_DIGITAL_RAIN
-#define RGB_MATRIX_DEFAULT_HUE 85
+#define RGB_MATRIX_DEFAULT_MODE RGB_MATRIX_SOLID_COLOR
+#define RGB_MATRIX_DEFAULT_HUE 128 /* HSV_CYAN */
 #define RGB_MATRIX_DEFAULT_SAT 255
 #define RGB_MATRIX_DEFAULT_VAL 120
 #define RGB_MATRIX_DEFAULT_SPD 127
 
-/* Keep only these RGB matrix effects (SOLID_COLOR is always on); the board JSON enables 33 and flash is tight */
+/* Keep only SOLID_COLOR (always compiled). The board JSON enables 33 effects and flash is tight. */
 #undef ENABLE_RGB_MATRIX_ALPHAS_MODS
 #undef ENABLE_RGB_MATRIX_BAND_PINWHEEL_SAT
 #undef ENABLE_RGB_MATRIX_BAND_PINWHEEL_VAL
@@ -42,11 +47,15 @@
 #undef ENABLE_RGB_MATRIX_BAND_SPIRAL_SAT
 #undef ENABLE_RGB_MATRIX_BAND_SPIRAL_VAL
 #undef ENABLE_RGB_MATRIX_BAND_VAL
+#undef ENABLE_RGB_MATRIX_BREATHING
+#undef ENABLE_RGB_MATRIX_CYCLE_ALL
+#undef ENABLE_RGB_MATRIX_CYCLE_LEFT_RIGHT
 #undef ENABLE_RGB_MATRIX_CYCLE_OUT_IN
 #undef ENABLE_RGB_MATRIX_CYCLE_OUT_IN_DUAL
 #undef ENABLE_RGB_MATRIX_CYCLE_PINWHEEL
 #undef ENABLE_RGB_MATRIX_CYCLE_SPIRAL
 #undef ENABLE_RGB_MATRIX_CYCLE_UP_DOWN
+#undef ENABLE_RGB_MATRIX_DIGITAL_RAIN
 #undef ENABLE_RGB_MATRIX_DUAL_BEACON
 #undef ENABLE_RGB_MATRIX_GRADIENT_LEFT_RIGHT
 #undef ENABLE_RGB_MATRIX_GRADIENT_UP_DOWN
@@ -65,3 +74,4 @@
 #undef ENABLE_RGB_MATRIX_SOLID_REACTIVE_WIDE
 #undef ENABLE_RGB_MATRIX_SOLID_SPLASH
 #undef ENABLE_RGB_MATRIX_SPLASH
+#undef ENABLE_RGB_MATRIX_TYPING_HEATMAP

@@ -96,6 +96,9 @@
 /* all 8 Iris layers editable in Vial */
 #define DYNAMIC_KEYMAP_LAYER_COUNT 8
 
+/* NKRO on at first boot (and on a one-time magic bump). NK_TOGG / NK_ON / NK_OFF still work. */
+#define NKRO_DEFAULT_ON true
+
 
 /* ---- I2C OLED (SSD1306 128x32 portrait; -DSHAWN_OLED_SH1106 = 128x64 SH1106 fallback) ---- */
 #ifdef OLED_ENABLE

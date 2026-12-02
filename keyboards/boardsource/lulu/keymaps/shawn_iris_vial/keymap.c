@@ -109,7 +109,7 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
 
 /* ---- Matrix green theme ---- */
 #ifdef RGB_MATRIX_ENABLE
-#    define SHAWN_THEME_MAGIC 0x4D545231 /* "MTR1": bump to re-apply the theme once on next boot */
+#    define SHAWN_THEME_MAGIC 0x4D545232 /* "MTR2": re-apply theme once and turn NKRO on */
 
 static void apply_matrix_theme(void) {
     rgb_matrix_enable_noeeprom();
@@ -124,8 +124,14 @@ static void apply_matrix_theme(void) {
 }
 
 // Fresh / cleared EEPROM (EE_CLR or first ever boot)
+static void apply_nkro_on(void) {
+    keymap_config.nkro = true;
+    eeconfig_update_keymap(&keymap_config);
+}
+
 void eeconfig_init_user(void) {
     apply_matrix_theme();
+    apply_nkro_on();
     eeconfig_update_user(SHAWN_THEME_MAGIC);
 }
 
@@ -134,6 +140,7 @@ void eeconfig_init_user(void) {
 void keyboard_post_init_user(void) {
     if (eeconfig_read_user() != SHAWN_THEME_MAGIC) {
         apply_matrix_theme();
+        apply_nkro_on();
         eeconfig_update_user(SHAWN_THEME_MAGIC);
     }
 }

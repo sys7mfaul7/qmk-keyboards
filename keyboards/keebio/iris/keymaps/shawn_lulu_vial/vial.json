@@ -228,9 +228,9 @@
   },
   "customKeycodes": [
     {
-      "name": "Matrix\nreset",
-      "title": "Reset RGB to Matrix green digital rain",
-      "shortName": "MTRX"
+      "name": "Cyan\nreset",
+      "title": "Reset RGB to solid cyan (per-key; underglow stays off)",
+      "shortName": "CYAN"
     }
   ]
 }
