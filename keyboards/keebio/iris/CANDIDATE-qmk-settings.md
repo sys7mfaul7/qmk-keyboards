@@ -28,7 +28,7 @@ Flash (28672-byte Atmel DFU limit), local avr-gcc 14.2, LTO, solid color only, u
 | 8 layers + QMK Settings + NKRO + mouse keys | 29792 (1120 over) | does not fit |
 | 8 layers + QMK Settings + NKRO, no mouse keys | 28064 (608 free) | **flash fits, EEPROM does not** |
 | 7 layers + QMK Settings + NKRO + mouse keys | 29660 (988 over) | does not fit |
-| 7 layers + QMK Settings + NKRO, no mouse keys | **27932 (740 free)** | **this candidate** |
+| 7 layers + QMK Settings + NKRO, no mouse keys | **27932 (740 free)** local gcc 14; **27356 (1316 free)** CI gcc 15 | **this candidate** |
 | 7 layers + QMK Settings, no NKRO, no mouse keys | 27568 (1104 free) | NKRO costs **364 bytes** |
 
 QMK Settings also pulls in Auto Shift (vial-qmk forces `AUTO_SHIFT_ENABLE`). Turning Auto Shift off does not link. Combos, tap dance and key overrides are already off.
@@ -67,5 +67,18 @@ The Lulu Vial keymap (`shawn_iris_vial`) gets the same default. Theme magic is b
 
 ## Artifacts
 
-- Iris: `keebio_iris_rev6b_vial_cyan_qmksettings_7layer.hex` (same file for both halves; handedness is on the PCB).
-- Lulu: `lulu_vial_oled_ssd1306_{left,right}_nkro.uf2` from the branch CI (left UF2 to the left half, right to the right half). Never plug or unplug TRRS while USB is connected.
+CI run [46794316436](https://github.com/sys7mfaul7/qmk-keyboards/actions/runs/46794316436) on branch `iris-rev6b-qmk-settings-cyan` (commit `cd3e923`) succeeded. The release job was skipped because this is not `main`. Nothing here has been flashed.
+
+### Iris (official candidate is the CI hex)
+
+- File: `keebio_iris_rev6b_vial_cyan_qmksettings_7layer.hex` (same file for both halves; handedness is on the PCB).
+- CI avr-gcc 15: **27356/28672 (1316 bytes free)**, sha256 `598254e4c079da9ce3045eded146c1d11559eb37a081b64a2b840f7c85174cf8`.
+- Local avr-gcc 14.2 probe (size reference only): 27932/28672 (740 free), sha256 `dede6fc549d43e40ea1c9695e1e14a4f9f25ae9c40afb2a2a51a013ac5bafde0`.
+- The current shipped 8-layer firmware `keebio_iris_rev6b_vial_shawn_lulu.hex` is left in place and must not be overwritten.
+
+### Lulu (NKRO on by default)
+
+- `lulu_vial_oled_ssd1306_left_nkro.uf2` — 149504 bytes, sha256 `4bf99b897f2660583363ee76df30ed53633becbd1397fe3a98675c8ebe3a49bb`
+- `lulu_vial_oled_ssd1306_right_nkro.uf2` — 149504 bytes, sha256 `07aa4c82b3a2083f40921f51eda12bbdb91b0b04601c5938ac43134d1986075f`
+- Flash the left UF2 to the left half and the right UF2 to the right half. Never plug or unplug TRRS while USB is connected.
+- These `_nkro` names do not replace the current live files `lulu_vial_oled_ssd1306_{left,right}.uf2`.
