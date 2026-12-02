@@ -10,10 +10,12 @@
 #define VIAL_UNLOCK_COMBO_ROWS { 0, 0 }
 #define VIAL_UNLOCK_COMBO_COLS { 0, 1 }
 
-/* 8 layers + QMK Settings cannot fit EEPROM (41 + 960 + 40 = 1041 > 1024, 17 over even with 0 macros).
-   7 layers: 41 + 840 + 40 = 921, leaving 103 B for macros (stock 100-byte minimum is OK, no EEPROM patch required).
-   Layer 7 (RGB/sys) is dropped from the compiled map; MO(7)/TG(7) become QK_BOOT (see keymap_layers_7.inc). */
-#define DYNAMIC_KEYMAP_LAYER_COUNT 7
+/* 8 layers + QMK Settings cannot fit EEPROM (41 + 960 + 40 = 1041 > 1024).
+   5 layers: 41 + 600 + 40 = 681, leaving 343 B for Vial macros (the leftover EEPROM is used
+   automatically as the macro buffer; no patch required). Layers 5-7 (game, game nav,
+   RGB/system) are dropped. MO(7)/TG(7) become QK_BOOT; DF(5) on L3 top-left is KC_NO
+   (see keymap_layers_5.inc). */
+#define DYNAMIC_KEYMAP_LAYER_COUNT 5
 
 /* Sync layer state so LT/MO on one half is visible on the other. */
 #define SPLIT_LAYER_STATE_ENABLE

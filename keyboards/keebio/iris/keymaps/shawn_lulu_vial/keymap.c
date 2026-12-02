@@ -16,15 +16,14 @@ enum layers {
     _NAV_FN = 2,
     _MOUSE = 3,
     _FN_KEYPAD = 4,
-    _GAME = 5,
-    _GAME_NAV = 6,
-    _RGB_SYS = 7,
 };
 
 /* MTRX = "reset RGB to solid cyan". QK_KB_0 is Vial custom keycode #0 (USER00 in the Lulu .vil). */
 enum custom_keycodes { MTRX = QK_KB_0 };
 
-#if DYNAMIC_KEYMAP_LAYER_COUNT <= 7
+#if DYNAMIC_KEYMAP_LAYER_COUNT <= 5
+#    include "keymap_layers_5.inc"
+#elif DYNAMIC_KEYMAP_LAYER_COUNT <= 7
 #    include "keymap_layers_7.inc"
 #else
 #    include "keymap_layers.inc"
@@ -106,12 +105,40 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
     }
     return false;
 }
+#endif
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+#ifdef RGB_MATRIX_ENABLE
     if (keycode == MTRX && record->event.pressed) {
         apply_cyan_theme();
         return false;
     }
+#endif
+#ifndef MAGIC_ENABLE
+    /* MAGIC_ENABLE is off to fit 5 layers + QMK Settings + NKRO + mousekeys.
+       Handle only the NKRO keycodes so NK_TOGG / NK_ON / NK_OFF still work. */
+    if (record->event.pressed) {
+        switch (keycode) {
+            case QK_MAGIC_NKRO_ON:
+                clear_keyboard();
+                keymap_config.nkro = true;
+                eeconfig_update_keymap(&keymap_config);
+                clear_keyboard();
+                return false;
+            case QK_MAGIC_NKRO_OFF:
+                clear_keyboard();
+                keymap_config.nkro = false;
+                eeconfig_update_keymap(&keymap_config);
+                clear_keyboard();
+                return false;
+            case QK_MAGIC_TOGGLE_NKRO:
+                clear_keyboard();
+                keymap_config.nkro = !keymap_config.nkro;
+                eeconfig_update_keymap(&keymap_config);
+                clear_keyboard();
+                return false;
+        }
+    }
+#endif
     return true;
 }
-#endif

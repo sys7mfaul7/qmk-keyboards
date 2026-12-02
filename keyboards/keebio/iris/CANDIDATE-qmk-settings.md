@@ -2,44 +2,73 @@
 
 Test-build only. This branch is not on `main`. Nothing here flashes a keyboard.
 
-## Does QMK Settings fit with 8 layers?
+## Current candidate: 5 layers (0–4)
 
-**No.** EEPROM is the hard limit, and flash is tight too.
+Shawn chose to drop layers 5–7 (game, game nav, RGB/system). This candidate keeps Vial QMK Settings, NKRO on by default, mouse keys (layer 3), solid cyan only, underglow off, encoders off, and the old-QMK tap defaults (TT 200, QT 200, no permissive/retro/flow/chordal).
 
-ATmega32U4 EEPROM is 1024 bytes:
+### EEPROM (1024 bytes)
 
 | Item | Bytes |
 |---|---|
 | eeconfig (core + RGB matrix state) | 37 |
 | VIA header (magic + layout options) | 4 |
-| Dynamic keymap, 8 layers × 10×6 × 2 | 960 |
+| Dynamic keymap, 5 layers × 10×6 × 2 | 600 |
 | Vial QMK Settings (`qmk_settings_t`) | 40 |
 | Encoders / tap dance / combos / overrides | 0 (disabled) |
-| **Total before macros** | **1041** |
+| **Total before macros** | **681** |
+| **Vial macro buffer (leftover EEPROM)** | **343** |
 
-1041 > 1024, **17 bytes over**, even with a 0-byte macro buffer. There is no way to store 8 Vial layers and the 40-byte QMK Settings block on this chip.
+The macro buffer is whatever EEPROM remains after the keymap and settings (`DYNAMIC_KEYMAP_MACRO_EEPROM_SIZE`). 343 bytes is well above the stock 100-byte minimum; no EEPROM patch is required. Encoders stay off so those 20 bytes stay in the macro pool.
 
-With **7 layers**: 41 + 840 + 40 = **921**, leaving **103 bytes** for Vial macros (the stock vial-qmk 100-byte minimum is OK; the EEPROM-min patch is not required).
+### Flash (28672-byte Atmel DFU limit)
 
-Flash (28672-byte Atmel DFU limit), local avr-gcc 14.2, LTO, solid color only, underglow unpainted:
+5 layers + QMK Settings + NKRO + mouse keys, solid cyan, underglow unpainted, LTO:
+
+| Build | Size | Result |
+|---|---|---|
+| 5 layers, mouse keys on, default Space Cadet + Grave Esc + Magic | 29432 (760 over) | does not fit |
+| plus `SPACE_CADET_ENABLE=no` and `GRAVE_ESC_ENABLE=no` (unused on this layout) | 29008 (336 over) | still over |
+| plus `MAGIC_ENABLE=no`, with `NK_TOGG` / `NK_ON` / `NK_OFF` handled in `keymap.c` | **28594 (78 free)** local gcc 14.2 | **this candidate** |
+
+CI avr-gcc 15 size and sha256 are recorded in the Artifacts section after the branch Actions run.
+
+RGB stays solid cyan only; extra effects were not added. The leftover flash margin is too small to be worth it.
+
+### Keys changed versus the live 8-layer Lulu map
+
+Layers 0–4 are otherwise identical to the Lulu `.vil` (Iris still omits the two extra Lulu thumb keys at matrix 4,1 and 9,1).
+
+| Location | Was | Now |
+|---|---|---|
+| Layer 1, top-left (matrix 0,0) | `MO(7)` | `QK_BOOT` |
+| Layer 2, top-left (matrix 0,0) | `TG(7)` | `QK_BOOT` |
+| Layer 2, top-right outer (matrix 5,0) | `TG(7)` | `QK_BOOT` |
+| Layer 3, top-left (matrix 0,0) | `DF(5)` | `KC_NO` |
+| Layers 5, 6, 7 | game, game nav, RGB/system | removed |
+
+`DF(5)` is `KC_NO` because there is no game layer to switch to. Boot is on the three former layer-7 keys above. Layer 3 mouse keycodes are live (`MOUSEKEY_ENABLE=yes`).
+
+Flash-only trims that do not change the requested layout or Settings tab: Space Cadet and Grave Escape handlers off (those keycodes are not on the map). The full Magic keycode set is off to fit mouse keys; `NK_TOGG` / `NK_ON` / `NK_OFF` still work via a small `keymap.c` hook. Vial's magic flags (including the NKRO bit) still work.
+
+## Earlier findings: 8 and 7 layers
+
+**8 layers + QMK Settings cannot fit EEPROM**, even with a 0-byte macro buffer: 41 + 960 + 40 = **1041**, 17 bytes over.
+
+With **7 layers**: 41 + 840 + 40 = **921**, leaving **103 bytes** for macros.
+
+Flash, local avr-gcc 14.2, LTO, solid color only, underglow unpainted:
 
 | Build | Size | Result |
 |---|---|---|
 | 8 layers + QMK Settings + NKRO + mouse keys | 29792 (1120 over) | does not fit |
-| 8 layers + QMK Settings + NKRO, no mouse keys | 28064 (608 free) | **flash fits, EEPROM does not** |
+| 8 layers + QMK Settings + NKRO, no mouse keys | 28064 (608 free) | flash fits, EEPROM does not |
 | 7 layers + QMK Settings + NKRO + mouse keys | 29660 (988 over) | does not fit |
-| 7 layers + QMK Settings + NKRO, no mouse keys | **27932 (740 free)** local gcc 14; **27356 (1316 free)** CI gcc 15 | **this candidate** |
+| 7 layers + QMK Settings + NKRO, no mouse keys | 27932 (740 free) local gcc 14; 27356 (1316 free) CI gcc 15 | previous 7-layer candidate (mouse keys inert) |
 | 7 layers + QMK Settings, no NKRO, no mouse keys | 27568 (1104 free) | NKRO costs **364 bytes** |
 
 QMK Settings also pulls in Auto Shift (vial-qmk forces `AUTO_SHIFT_ENABLE`). Turning Auto Shift off does not link. Combos, tap dance and key overrides are already off.
 
-## What this candidate gives up
-
-- **Layer 7** (RGB / system / boot). `MO(7)` / `TG(7)` become `QK_BOOT`. Game layers 5–6 and `DF(5)` / `DF(0)` are unchanged. Boot is on layer 1 top-left and both layer 2 top-outer keys.
-- **Mouse keys.** Layer 3 still has the mouse keycodes in the map, but they are inert without `MOUSEKEY_ENABLE`.
-- **Encoders** remain off (EEPROM).
-- **RGB:** per-key solid cyan (HSV 128, 255, 120). Underglow LEDs are forced off (the case bottom is covered). The Vial lighting tab can still change hue/sat/val of the solid. `MTRX` / CYAN resets to solid cyan.
-- **Macros:** about 103 bytes, enough for a very small macro only.
+The previous 7-layer candidate hex (`keebio_iris_rev6b_vial_cyan_qmksettings_7layer.hex`) is left in place as a reference and was not overwritten.
 
 ## Tap-hold defaults (why Space felt "sticky")
 
@@ -61,24 +90,25 @@ A shorter tapping term (140) makes `LT(1,Space)` turn into a layer hold unless t
 
 ## NKRO
 
-The old Iris keyboard JSON does not mention NKRO, but the Lulu native QMK build compiled with `NKRO_ENABLE` (and `NKRO_DEFAULT_ON` is false in QMK unless set). Shawn asked for NKRO **on by default** on the Iris candidate and the Lulu Vial build. This uses `NKRO_ENABLE = yes` and `NKRO_DEFAULT_ON true` (not `FORCE_NKRO`), so `NK_TOGG` / `NK_ON` / `NK_OFF` still work. Cost on the Iris: **364 bytes** of flash.
+This uses `NKRO_ENABLE = yes` and `NKRO_DEFAULT_ON true` (not `FORCE_NKRO`). Cost on the Iris: **364 bytes** of flash. `NK_TOGG` / `NK_ON` / `NK_OFF` still work (handled in `keymap.c` because `MAGIC_ENABLE` is off to fit mouse keys).
 
-The Lulu Vial keymap (`shawn_iris_vial`) gets the same default. Theme magic is bumped `MTR1` → `MTR2` so an already-flashed Lulu will turn NKRO on once at first boot of this UF2 (and re-apply the Matrix-green theme once). After that, a manual NK_TOGG is kept.
+The Lulu Vial keymap (`shawn_iris_vial`) already defaults NKRO on (theme magic `MTR2`). That Lulu change is unchanged by this 5-layer Iris work.
 
 ## Artifacts
 
-CI run [46794316436](https://github.com/sys7mfaul7/qmk-keyboards/actions/runs/46794316436) on branch `iris-rev6b-qmk-settings-cyan` (commit `cd3e923`) succeeded. The release job was skipped because this is not `main`. Nothing here has been flashed.
+### Iris 5-layer (current candidate; official file is the CI hex once the Actions run finishes)
 
-### Iris (official candidate is the CI hex)
-
-- File: `keebio_iris_rev6b_vial_cyan_qmksettings_7layer.hex` (same file for both halves; handedness is on the PCB).
-- CI avr-gcc 15: **27356/28672 (1316 bytes free)**, sha256 `598254e4c079da9ce3045eded146c1d11559eb37a081b64a2b840f7c85174cf8`.
-- Local avr-gcc 14.2 probe (size reference only): 27932/28672 (740 free), sha256 `dede6fc549d43e40ea1c9695e1e14a4f9f25ae9c40afb2a2a51a013ac5bafde0`.
+- File: `keebio_iris_rev6b_vial_cyan_qmksettings_5layer.hex` (same file for both halves; handedness is on the PCB).
+- Local avr-gcc 14.2: **28594/28672 (78 bytes free)**, sha256 `8ee704ecc8bce1693172ad6bed09598d7bf8d0a30cf0d3d53043ca0e658ad003`.
 - The current shipped 8-layer firmware `keebio_iris_rev6b_vial_shawn_lulu.hex` is left in place and must not be overwritten.
 
-### Lulu (NKRO on by default)
+### Earlier 7-layer Iris candidate (mouse keys off)
 
-- `lulu_vial_oled_ssd1306_left_nkro.uf2` — 149504 bytes, sha256 `4bf99b897f2660583363ee76df30ed53633becbd1397fe3a98675c8ebe3a49bb`
-- `lulu_vial_oled_ssd1306_right_nkro.uf2` — 149504 bytes, sha256 `07aa4c82b3a2083f40921f51eda12bbdb91b0b04601c5938ac43134d1986075f`
-- Flash the left UF2 to the left half and the right UF2 to the right half. Never plug or unplug TRRS while USB is connected.
-- These `_nkro` names do not replace the current live files `lulu_vial_oled_ssd1306_{left,right}.uf2`.
+- `keebio_iris_rev6b_vial_cyan_qmksettings_7layer.hex`
+- CI avr-gcc 15: 27356/28672 (1316 free), sha256 `598254e4c079da9ce3045eded146c1d11559eb37a081b64a2b840f7c85174cf8`.
+
+### Lulu (NKRO on by default; unchanged by this 5-layer Iris commit)
+
+- `lulu_vial_oled_ssd1306_left_nkro.uf2` — sha256 `4bf99b897f2660583363ee76df30ed53633becbd1397fe3a98675c8ebe3a49bb`
+- `lulu_vial_oled_ssd1306_right_nkro.uf2` — sha256 `07aa4c82b3a2083f40921f51eda12bbdb91b0b04601c5938ac43134d1986075f`
+- These `_nkro` names do not replace the current live files `lulu_vial_oled_ssd1306_{left,right}.uf2`. Never plug or unplug TRRS while USB is connected.
