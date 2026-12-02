@@ -31,12 +31,19 @@ Local avr-gcc 14.2, LTO, underglow unpainted, `MAGIC` / Space Cadet / Grave Esc 
 | same, `DYNAMIC_KEYMAP_MACRO_COUNT` / `MACRO_EEPROM_SIZE` 0, solid cyan only | 27038 (1634 free) | macros saved **1556 bytes** |
 | plus Breathing + Cycle all + Cycle left/right | 27366 (1306 free) | |
 | plus Typing heatmap | 28054 (618 free) | |
-| plus Digital rain | 28916 (244 over) local gcc 14; **28486 (186 free)** CI gcc 15 | **this candidate** |
+| plus Digital rain | 28916 (244 over) local gcc 14; 28486 (186 free) CI gcc 15 | previous |
+| plus force Num Lock on (one-shot, no RGB change) | 29100 (428 over) local gcc 14; **28660 (12 free)** CI gcc 15 | **this candidate** |
 | plus Solid reactive (all six preferred) | 29556 (884 over) | does not fit |
 | Breathing + cycles + Digital rain (no heatmap) | 28188 (484 free) | |
 | Breathing + cycles + Solid reactive (no framebuffer) | 28120 (552 free) | |
 
-The official hex is the CI gcc 15 build. Solid reactive is omitted so heatmap and digital rain can stay (they were higher on the preferred list). Default RGB mode remains solid cyan (HSV 128, 255, 120).
+The official hex is the CI gcc 15 build. Solid reactive is omitted so heatmap and digital rain can stay (they were higher on the preferred list). Default RGB mode remains solid cyan (HSV 128, 255, 120). No RGB effect was trimmed for the Num Lock change: it fit with 12 bytes to spare (174 bytes on CI gcc 15).
+
+### Force Num Lock on
+
+Once per boot or USB resume, the USB-connected half turns Num Lock on if the host has it off. After the first host LED report (plus a 200 ms settle), or 1500 ms if the host never sends a report, it taps `KC_NUM` if `host_keyboard_led_state().num_lock` is off. A one-shot flag prevents further taps, so the user can still turn Num Lock off. USB resume re-arms it (a new host, or the same host after sleep). The 6b does not enable `DEFERRED_EXEC`; a timer in `housekeeping_task_user` does the deferred check.
+
+CI hex: `keebio_iris_rev6b_vial_shawn_lulu.hex` (run 46804081021, commit cf885f4), 28660/28672 (12 free), SHA256 `5deb8b722361bcc536c22f36171f0c0029addce279c2d61056be21b1cc6697dc`.
 
 ### Keys changed versus the live 8-layer Lulu map
 
