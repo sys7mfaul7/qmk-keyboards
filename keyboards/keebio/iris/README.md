@@ -93,3 +93,15 @@ Same layout and settings as the Rev. 6b 5-layer build (branch `iris-rev6b-qmk-se
 CI result (run 46802840126, gcc 15): `keebio_iris_rev8_vial_cyan.uf2`, 104448 bytes, SHA256 `d0fb7e3a474f46c63371b40091da21b56d9333213cfb82effc47adb2f21fc483`. A local gcc 14 build of the same source hashes differently, so use the CI file.
 
 CI result with force Num Lock on (run 46804084422, commits c83f79c/6d4722b): `keebio_iris_rev8_vial_cyan.uf2`, 104960 bytes, SHA256 `0a8bed2c1c86939c1f726101d157df504f2ceee63bc486b7c65dbef6b7c71bd0`.
+
+## Iris LM-K Rev. 1 (Vial, STM32G431)
+
+Same layout and settings as the Iris 6b / Rev. 8 builds (keymap `keyboards/keebio/iris_lm/keymaps/shawn_lmk_vial/`, QMK `keebio/iris_lm/k1`). Build only: CI never flashes a board.
+
+- **One `.bin` for both halves** (handedness from PCB pin A0). Artifact `Firmware-Iris-LMK-rev1` (`keebio_iris_lmk_rev1_vial_cyan.bin`), pinned vial-qmk, no patches.
+- The `LAYOUT` macro and matrix are identical to the other Iris boards, so `keymap_layers_5.inc` is an unchanged copy. No encoders on the LM-K Rev. 1 (the LM-G has them); encoders stay off. Force Num Lock on, tap defaults, NKRO and cyan defaults as on the other Iris builds.
+- Own Vial UID, USB PID 0x1756. More RGB effects than the 6b (the STM32G431 has 128 KB flash).
+- Bootloader (STM32 DFU, 0483:df11): reset button on the back of each half held about 1 s, or hold the top-left key while plugging in (bootmagic, also resets settings), or `QK_BOOT` on L1 left-outer thumb / L2 right-outer thumb.
+- Flash by hand, one half at a time: `dfu-util -a 0 -d 0483:df11 -s 0x08000000:leave -D keebio_iris_lmk_rev1_vial_cyan.bin`.
+
+CI result (run 46810721175, commit 3606f3c): 49100 bytes (49084 + DFU suffix), SHA256 `de197845ba090595b2995ed7a251351be3b9974791f0284ddaf56d8cd4bc997e`.
