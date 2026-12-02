@@ -1,4 +1,4 @@
-// Copyright 2026 Shawn Tolley
+// Copyright 2026 sys7mfaul7
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 

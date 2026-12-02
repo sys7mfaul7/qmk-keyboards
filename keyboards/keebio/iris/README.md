@@ -1,4 +1,4 @@
-# Keebio Iris (Shawn's boards)
+# Keebio Iris (my boards)
 
 Layouts and keymaps for the Keebio Iris family. **Flashing is always done by hand** (see below); CI only builds files and never touches a keyboard.
 
@@ -16,6 +16,21 @@ Layouts and keymaps for the Keebio Iris family. **Flashing is always done by han
 - **RGB:** matrix green digital rain by default, same underglow layer tint as the Lulu. Effects kept: Solid color, Digital rain, Breathing, Cycle all, Cycle left/right, Typing heatmap (the board JSON enables 33; the rest do not fit).
 - **Vial:** `vialrgb` lighting tab, custom key `MTRX` (reset RGB to Matrix green). Unlock: click Unlock in Vial, then hold the two top-left keys of the left half (matrix 0,0 and 0,1).
 - **Handedness** comes from the PCB (pin D5). No `EE_HANDS`, so there is no left/right build or EEPROM step; the same hex goes on both halves.
+
+### Layer map (identical to the Lulu; checked against the live Lulu `.vil`)
+
+| Layer | Purpose | How it is reached (same keys on Lulu and Iris) |
+|---|---|---|
+| 0 | Base QWERTY | default |
+| 1 | Symbols / numpad | hold left inner thumb `LT(1,Space)`; `MO(7)` on its top-left key |
+| 2 | Nav / F1-F10 / clipboard | hold right inner thumb `LT(2,Backspace)`; `TG(7)` on both top outer keys; `MO(4)` on the right home-row `;` key |
+| 3 | F11-F20 / mouse | on layer 1 hold the right inner thumb (`LT(3,Backspace)`), or on layer 2 hold the left inner thumb (`LT(3,Space)`); `DF(5)` on its top-left key |
+| 4 | Volume / scroll | hold `MO(4)` from layer 2 (hold Backspace, then the right home-row `;` key) |
+| 5 | Game (default layer) | `DF(5)` from layer 3; `DF(0)` on the left inner key (Esc position) returns |
+| 6 | Game nav | hold `MO(6)` on the right home-row outer key of layer 5 |
+| 7 | RGB / system / boot | `MO(7)` from layer 1, `TG(7)` from layer 2; `DF(0)` on both top outer keys; `QK_BOOT` on both inner keys |
+
+There is no tri-layer logic: the Lulu keymap code has none (no `update_tri_layer` or `layer_state_set_user`), and Vial has no such setting.
 
 ### Size and trade-offs
 

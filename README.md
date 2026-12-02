@@ -119,4 +119,4 @@ Toolchain hashes will not match a firmware built on another machine; sizes shoul
 
 ## License
 
-Original work in this repository is [GPL-2.0-or-later](LICENSE), Copyright 2026 Shawn Tolley.
+Original work in this repository is [GPL-2.0-or-later](LICENSE), Copyright 2026 sys7mfaul7.

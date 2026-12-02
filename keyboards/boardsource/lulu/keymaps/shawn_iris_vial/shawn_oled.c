@@ -1,4 +1,4 @@
-// Copyright 2026 Shawn Tolley
+// Copyright 2026 sys7mfaul7
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Stock QMK I2C OLED UI for the Lulu's 4-pin OLED (SSD1306 128x32, or SH1106 fallback) mounted in PORTRAIT:
 // 5 characters x 16 lines. Master (USB) half: layer, default layer, locks, mods, RGB, WPM.

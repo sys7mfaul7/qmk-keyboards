@@ -1,4 +1,4 @@
-# Boardsource Lulu (Shawn's keymap)
+# Boardsource Lulu (my keymap)
 
 Socketed Lily58 / Lulu kit PCB with a Pro Micro-footprint RP2040 controller, treated as a Boardsource Blok (UF2 bootloader, USB 4273:7685 "Boardsource lulu").
 
