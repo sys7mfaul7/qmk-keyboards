@@ -41,6 +41,51 @@ static void apply_recommended_tapping_defaults(void) {
 }
 #endif
 
+/* Force Num Lock ON once per boot or USB resume, so the keypad works on
+   any host. After the first host LED report (plus a short settle), or
+   1500 ms if the host never sends one, tap KC_NUM if Num Lock is off.
+   Do not enforce again until the next arm, so the user can turn it off.
+   defer_exec is not used: it needs DEFERRED_EXEC_ENABLE and would cost
+   more flash than this board has to spare. */
+static uint8_t  numlock_done;
+static uint8_t  numlock_saw_led;
+static uint16_t numlock_t0;
+
+static void numlock_force_arm(void) {
+    numlock_done    = 0;
+    numlock_saw_led = 0;
+    numlock_t0      = timer_read();
+}
+
+bool led_update_user(led_t led_state) {
+    (void)led_state;
+    if (!numlock_saw_led) {
+        numlock_saw_led = 1;
+        numlock_t0      = timer_read();
+    }
+    return true;
+}
+
+void housekeeping_task_user(void) {
+    if (numlock_done || !is_keyboard_master()) {
+        return;
+    }
+    if (timer_elapsed(numlock_t0) < (numlock_saw_led ? 200 : 1500)) {
+        return;
+    }
+    numlock_done = 1;
+    if (!host_keyboard_led_state().num_lock) {
+        /* Equivalent to tap_code(KC_NUM) with delay 0, but does not pull in the
+           QMK Settings tap_code wrapper (saves flash on the 6b). */
+        register_code(KC_NUM);
+        unregister_code(KC_NUM);
+    }
+}
+
+void suspend_wakeup_init_user(void) {
+    numlock_force_arm();
+}
+
 #ifdef RGB_MATRIX_ENABLE
 #    define SHAWN_THEME_MAGIC 0x43594E32 /* "CYN2": cyan, old-QMK tap defaults, NKRO on */
 
@@ -86,6 +131,7 @@ void keyboard_post_init_user(void) {
 #    endif
         eeconfig_update_user(SHAWN_THEME_MAGIC);
     }
+    numlock_force_arm();
 }
 
 /* Keep underglow pixels black even if an effect or Vial lighting tab tries to paint them. */
