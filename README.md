@@ -4,7 +4,7 @@ My personal QMK and Vial keymaps, built in GitHub Actions.
 
 This is a [QMK userspace](https://github.com/qmk/qmk_userspace) repository: only keymaps, a small keyboard patch, layouts, and CI live here — not a fork of `qmk_firmware`. Pushing to `main` (or a `v*` tag) builds left and right UF2s for each firmware flavor and attaches them to a GitHub Release.
 
-**Lulu is first.** Other boards (Keebio Iris and friends) will be added as layouts are provided. See [keyboards/keebio/iris/README.md](keyboards/keebio/iris/README.md). Those Iris boards must not be flashed by automation.
+**Lulu is first.** The Keebio Iris Rev. 6b is built too (Vial, same layout as the Lulu); other Iris boards will be added as layouts are provided. See [keyboards/keebio/iris/README.md](keyboards/keebio/iris/README.md). Iris boards are never flashed by automation: CI only builds files.
 
 ## What's in the repo
 
@@ -12,7 +12,8 @@ This is a [QMK userspace](https://github.com/qmk/qmk_userspace) repository: only
 keyboards/boardsource/lulu/keymaps/shawn_iris/       # plain QMK keymap
 keyboards/boardsource/lulu/keymaps/shawn_iris_vial/  # Vial keymap (vialrgb, 8 layers)
 layouts/lulu/*.vil                                   # live Vial layout export (source of truth)
-patches/lulu-avr-rules.mk.patch                      # upstream OLED compile fix
+patches/                                             # upstream fixes applied in CI (Lulu OLED rules.mk, vial-qmk macro EEPROM check)
+keyboards/keebio/iris/keymaps/shawn_lulu_vial/       # Iris Rev. 6b Vial keymap (Lulu layout)
 scripts/                                             # CI + patch helpers
 qmk.json                                             # QMK userspace build targets
 .github/workflows/build_binaries.yaml
@@ -76,7 +77,7 @@ To change the compiled default (so a fresh flash already matches), edit `keymap.
 5. Drop a Vial export in `layouts/<keyboard>/` and mention it in that keyboard's README as the live layout source of truth.
 6. Push to `main`. CI should publish new artifacts on the `latest` release.
 
-Do not add Keebio Iris firmware build targets until it is explicitly safe to do so. Placeholders only — see the Iris README.
+For Keebio Iris boards, CI builds firmware files only and nothing flashes a keyboard; flashing stays manual (see the Iris README).
 
 ## Building locally
 
