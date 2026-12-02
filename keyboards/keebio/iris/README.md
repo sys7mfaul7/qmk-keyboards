@@ -88,3 +88,5 @@ Same layout and settings as the Rev. 6b 5-layer build (branch `iris-rev6b-qmk-se
 - Reset button on the PCB: double-tap it (the firmware also uses double-tap reset). Or hold BOOT while plugging in USB.
 - From the firmware: `QK_BOOT` is on layer 1 left-outer thumb (hold Space, then left Alt) and layer 2 right-outer thumb (hold Backspace, then right Alt). It resets the half that is plugged into USB.
 - Flash one half at a time with USB plugged into that half. Never plug or unplug the TRRS cable while USB is connected.
+
+CI result (run 46802840126, gcc 15): `keebio_iris_rev8_vial_cyan.uf2`, 104448 bytes, SHA256 `d0fb7e3a474f46c63371b40091da21b56d9333213cfb82effc47adb2f21fc483`. A local gcc 14 build of the same source hashes differently, so use the CI file.
