@@ -19,7 +19,7 @@ Layouts and keymaps for the Keebio Iris family. **Flashing is always done by han
 
 ### Size and trade-offs
 
-- Flash: 27148 of 28672 bytes (94%, 1524 free).
+- Flash: 26692 of 28672 bytes (93%, 1980 free) with CI's QMK toolchain (avr-gcc 15.2); 27148 (1524 free) with Debian's avr-gcc 14.2. Limit is 28672 (Atmel DFU bootloader reserves the rest).
 - EEPROM (1024 bytes): 8 layers use 960 + 41 bytes of overhead, leaving **23 bytes for Vial macros** (effectively no macros). Stock vial-qmk refuses to build with under 100, so `patches/vial-qmk-macro-eeprom-min-size.patch` makes that check overridable (default unchanged). Encoders are disabled for the same reason (a 1-encoder map costs 32 bytes), so a rotary encoder, if fitted, is inactive. With 7 layers there would be about 140 bytes for macros and the encoder would still need to go.
 - No QMK Settings tab, no tap dance, combos, key overrides, caps word or repeat key.
 
