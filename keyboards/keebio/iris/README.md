@@ -81,6 +81,7 @@ Same layout and settings as the Rev. 6b 5-layer build (branch `iris-rev6b-qmk-se
 - Rev. 6b and Rev. 8 have identical `LAYOUT` macros and matrix, so every key position maps to the same physical key. The LED chain differs (Rev. 8 interleaves the 6 underglow LEDs per half with the key LEDs, defined in `keyboard.json`); the firmware finds underglow by `LED_FLAG_UNDERGLOW`, not by index.
 - Encoders are off (the Rev. 8 PCB supports two; `ENCODER_ENABLE = no`).
 - Own Vial UID and USB PID (0x8256) so Vial keeps its layouts separate from the 6b.
+- Force Num Lock on once per boot or USB resume (same one-shot logic as the 6b): after the first host LED report plus a short settle, or 1.5 s if none arrives, tap Num Lock if it is off. Re-armed on USB resume.
 - RGB effects: Solid color (default), Alphas/Mods, Gradient up/down, Gradient left/right, Breathing, Cycle all, Cycle left/right, Cycle up/down, Cycle out/in, Cycle pinwheel, Cycle spiral, Rainbow moving chevron, Raindrops, Hue breathing, Hue pendulum, Hue wave, Typing heatmap, Digital rain, Solid reactive (simple, standard, wide, multiwide, cross, multicross, nexus, multinexus), Splash, Multisplash, Solid splash, Solid multisplash.
 
 ### Bootloader (RP2040 UF2, `RPI-RP2` drive)
@@ -90,3 +91,5 @@ Same layout and settings as the Rev. 6b 5-layer build (branch `iris-rev6b-qmk-se
 - Flash one half at a time with USB plugged into that half. Never plug or unplug the TRRS cable while USB is connected.
 
 CI result (run 46802840126, gcc 15): `keebio_iris_rev8_vial_cyan.uf2`, 104448 bytes, SHA256 `d0fb7e3a474f46c63371b40091da21b56d9333213cfb82effc47adb2f21fc483`. A local gcc 14 build of the same source hashes differently, so use the CI file.
+
+CI result with force Num Lock on (run 46804084422, commits c83f79c/6d4722b): `keebio_iris_rev8_vial_cyan.uf2`, 104960 bytes, SHA256 `0a8bed2c1c86939c1f726101d157df504f2ceee63bc486b7c65dbef6b7c71bd0`.
