@@ -175,9 +175,47 @@ jobs:
           path: keebio_iris_rev8_vial_cyan.uf2
           if-no-files-found: error
 
+  lmk:
+    name: Iris LM-K Rev 1 (Vial, STM32G431)
+    runs-on: ubuntu-latest
+    container: ghcr.io/qmk/qmk_cli:latest
+    steps:
+      - name: Checkout userspace
+        uses: actions/checkout@v6
+
+      - name: Checkout vial-qmk
+        uses: actions/checkout@v6
+        with:
+          repository: vial-kb/vial-qmk
+          ref: dd43959ae5c08d8a28d38a1acf7b04e86b14a344
+          path: vial-qmk
+          submodules: recursive
+
+      - name: Install QMK CLI dependencies
+        run: pip install -r vial-qmk/requirements.txt
+
+      - name: Configure QMK CLI
+        run: qmk config user.qmk_home="${GITHUB_WORKSPACE}/vial-qmk"
+
+      - name: Install Iris LM-K keymap
+        run: |
+          mkdir -p vial-qmk/keyboards/keebio/iris_lm/keymaps/shawn_lmk_vial
+          cp -a keyboards/keebio/iris_lm/keymaps/shawn_lmk_vial/. \
+            vial-qmk/keyboards/keebio/iris_lm/keymaps/shawn_lmk_vial/
+
+      - name: Build Iris LM-K Rev 1 bin (build only, never flashes)
+        run: bash scripts/ci-build-lmk.sh
+
+      - name: Upload Iris LM-K firmware
+        uses: actions/upload-artifact@v7
+        with:
+          name: Firmware-Iris-LMK-rev1
+          path: keebio_iris_lmk_rev1_vial_cyan.bin
+          if-no-files-found: error
+
   release:
     name: Publish release
-    needs: [qmk, vial, iris, iris-rev8]
+    needs: [qmk, vial, iris, iris-rev8, lmk]
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))
     runs-on: ubuntu-latest
     permissions:
@@ -197,7 +235,7 @@ jobs:
         run: |
           ls -l dist
           cd dist
-          sha256sum *.uf2 *.hex | tee SHA256SUMS.txt
+          sha256sum *.uf2 *.hex *.bin | tee SHA256SUMS.txt
 
       - name: Publish latest (main)
         if: github.ref == 'refs/heads/main'
