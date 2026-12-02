@@ -66,4 +66,4 @@ Not done by CI or by any agent. Flash each half separately (both must run this f
    dfu-programmer atmega32u4 reset
    ```
 4. Repeat for the other half.
-5. Open Vial. Optionally File → Load `layouts/iris/keebio_iris_rev6b_shawn_lulu_20261202.vil` (same layout as the compiled default).
+5. Open Vial. Optionally File → Load `layouts/iris/keebio_iris_rev6b_shawn_20261202.vil` (same layout as the compiled default).
