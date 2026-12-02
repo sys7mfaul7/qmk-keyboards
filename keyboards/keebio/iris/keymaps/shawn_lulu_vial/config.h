@@ -11,11 +11,17 @@
 #define VIAL_UNLOCK_COMBO_COLS { 0, 1 }
 
 /* 8 layers + QMK Settings cannot fit EEPROM (41 + 960 + 40 = 1041 > 1024).
-   5 layers: 41 + 600 + 40 = 681, leaving 343 B for Vial macros (the leftover EEPROM is used
-   automatically as the macro buffer; no patch required). Layers 5-7 (game, game nav,
-   RGB/system) are dropped. MO(7)/TG(7) become QK_BOOT; DF(5) on L3 top-left is KC_NO
-   (see keymap_layers_5.inc). */
+   5 layers: 41 + 600 + 40 = 681 used before macros. Macros are unused, so the
+   Vial macro buffer is set to 0 (count and EEPROM size). Leftover EEPROM is
+   simply unused. Layers 5-7 (game, game nav, RGB/system) are dropped.
+   Corners that were MO(7)/TG(7), each layer only changes its own side:
+   L1 (0,0) is LSFT(KC_MINS), L2 (5,0) is LSFT(KC_EQL), L2 (0,0) is KC_TRNS
+   (passes through to base KC_MINS). QK_BOOT is on L1 left-outer thumb and
+   L2 right-outer thumb.
+   L3 top-left DF(5) is KC_NO (see keymap_layers_5.inc). */
 #define DYNAMIC_KEYMAP_LAYER_COUNT 5
+#define DYNAMIC_KEYMAP_MACRO_COUNT 0
+#define DYNAMIC_KEYMAP_MACRO_EEPROM_SIZE 0
 
 /* Sync layer state so LT/MO on one half is visible on the other. */
 #define SPLIT_LAYER_STATE_ENABLE
@@ -33,7 +39,9 @@
 /* NKRO compiled in and on at first boot; NK_TOGG / NK_ON / NK_OFF on the layout still work. */
 #define NKRO_DEFAULT_ON true
 
-/* ---- RGB matrix: per-key only, solid cyan. Underglow is forced off in keymap.c. ---- */
+/* ---- RGB matrix: per-key, default solid cyan. Underglow is forced off in keymap.c.
+   Compiled extras that fit: breathing, cycle all, cycle left/right, typing
+   heatmap, digital rain. Solid reactive does not fit with this set. ---- */
 #define RGB_MATRIX_DEFAULT_ON true
 #define RGB_MATRIX_DEFAULT_MODE RGB_MATRIX_SOLID_COLOR
 #define RGB_MATRIX_DEFAULT_HUE 128 /* HSV_CYAN */
@@ -41,7 +49,11 @@
 #define RGB_MATRIX_DEFAULT_VAL 120
 #define RGB_MATRIX_DEFAULT_SPD 127
 
-/* Keep only SOLID_COLOR (always compiled). The board JSON enables 33 effects and flash is tight. */
+/* SOLID_COLOR is always compiled and remains the default. Breathing, cycle
+   all, cycle left/right, typing heatmap, and digital rain stay enabled (the
+   board JSON already sets them). Solid reactive and the other JSON effects
+   are turned off: all six preferred extras were 884 bytes over; adding
+   reactive to this set is still over. */
 #undef ENABLE_RGB_MATRIX_ALPHAS_MODS
 #undef ENABLE_RGB_MATRIX_BAND_PINWHEEL_SAT
 #undef ENABLE_RGB_MATRIX_BAND_PINWHEEL_VAL
@@ -49,15 +61,15 @@
 #undef ENABLE_RGB_MATRIX_BAND_SPIRAL_SAT
 #undef ENABLE_RGB_MATRIX_BAND_SPIRAL_VAL
 #undef ENABLE_RGB_MATRIX_BAND_VAL
-#undef ENABLE_RGB_MATRIX_BREATHING
-#undef ENABLE_RGB_MATRIX_CYCLE_ALL
-#undef ENABLE_RGB_MATRIX_CYCLE_LEFT_RIGHT
+/* ENABLE_RGB_MATRIX_BREATHING — enabled */
+/* ENABLE_RGB_MATRIX_CYCLE_ALL — enabled */
+/* ENABLE_RGB_MATRIX_CYCLE_LEFT_RIGHT — enabled */
 #undef ENABLE_RGB_MATRIX_CYCLE_OUT_IN
 #undef ENABLE_RGB_MATRIX_CYCLE_OUT_IN_DUAL
 #undef ENABLE_RGB_MATRIX_CYCLE_PINWHEEL
 #undef ENABLE_RGB_MATRIX_CYCLE_SPIRAL
 #undef ENABLE_RGB_MATRIX_CYCLE_UP_DOWN
-#undef ENABLE_RGB_MATRIX_DIGITAL_RAIN
+/* ENABLE_RGB_MATRIX_DIGITAL_RAIN — enabled */
 #undef ENABLE_RGB_MATRIX_DUAL_BEACON
 #undef ENABLE_RGB_MATRIX_GRADIENT_LEFT_RIGHT
 #undef ENABLE_RGB_MATRIX_GRADIENT_UP_DOWN
@@ -76,4 +88,4 @@
 #undef ENABLE_RGB_MATRIX_SOLID_REACTIVE_WIDE
 #undef ENABLE_RGB_MATRIX_SOLID_SPLASH
 #undef ENABLE_RGB_MATRIX_SPLASH
-#undef ENABLE_RGB_MATRIX_TYPING_HEATMAP
+/* ENABLE_RGB_MATRIX_TYPING_HEATMAP — enabled */
