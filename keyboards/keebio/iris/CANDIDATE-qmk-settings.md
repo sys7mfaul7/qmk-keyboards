@@ -30,7 +30,7 @@ The macro buffer is whatever EEPROM remains after the keymap and settings (`DYNA
 | plus `SPACE_CADET_ENABLE=no` and `GRAVE_ESC_ENABLE=no` (unused on this layout) | 29008 (336 over) | still over |
 | plus `MAGIC_ENABLE=no`, with `NK_TOGG` / `NK_ON` / `NK_OFF` handled in `keymap.c` | **28594 (78 free)** local gcc 14.2 | **this candidate** |
 
-CI avr-gcc 15 size and sha256 are recorded in the Artifacts section after the branch Actions run.
+CI avr-gcc 15: **27996/28672 (676 bytes free)**.
 
 RGB stays solid cyan only; extra effects were not added. The leftover flash margin is too small to be worth it.
 
@@ -96,10 +96,13 @@ The Lulu Vial keymap (`shawn_iris_vial`) already defaults NKRO on (theme magic `
 
 ## Artifacts
 
-### Iris 5-layer (current candidate; official file is the CI hex once the Actions run finishes)
+### Iris 5-layer (current candidate; official file is the CI hex)
+
+CI run [46797458765](https://github.com/sys7mfaul7/qmk-keyboards/actions/runs/46797458765) on branch `iris-rev6b-qmk-settings-cyan` (commit `c4ed548`) succeeded. The release job was skipped because this is not `main`. Nothing here has been flashed.
 
 - File: `keebio_iris_rev6b_vial_cyan_qmksettings_5layer.hex` (same file for both halves; handedness is on the PCB).
-- Local avr-gcc 14.2: **28594/28672 (78 bytes free)**, sha256 `8ee704ecc8bce1693172ad6bed09598d7bf8d0a30cf0d3d53043ca0e658ad003`.
+- CI avr-gcc 15: **27996/28672 (676 bytes free)**, sha256 `948ca673ca025b85b7f3e6653843d20b1756d29315676cfc19b1dab5cfa3e267`.
+- Local avr-gcc 14.2 probe (size reference only): 28594/28672 (78 free), sha256 `8ee704ecc8bce1693172ad6bed09598d7bf8d0a30cf0d3d53043ca0e658ad003`.
 - The current shipped 8-layer firmware `keebio_iris_rev6b_vial_shawn_lulu.hex` is left in place and must not be overwritten.
 
 ### Earlier 7-layer Iris candidate (mouse keys off)
