@@ -31,7 +31,7 @@ Local avr-gcc 14.2, LTO, underglow unpainted, `MAGIC` / Space Cadet / Grave Esc 
 | same, `DYNAMIC_KEYMAP_MACRO_COUNT` / `MACRO_EEPROM_SIZE` 0, solid cyan only | 27038 (1634 free) | macros saved **1556 bytes** |
 | plus Breathing + Cycle all + Cycle left/right | 27366 (1306 free) | |
 | plus Typing heatmap | 28054 (618 free) | |
-| plus Digital rain | **28916 (244 over)** local gcc 14; expected to fit CI gcc 15 (prior delta ~576–598) | **this candidate** |
+| plus Digital rain | 28916 (244 over) local gcc 14; **28486 (186 free)** CI gcc 15 | **this candidate** |
 | plus Solid reactive (all six preferred) | 29556 (884 over) | does not fit |
 | Breathing + cycles + Digital rain (no heatmap) | 28188 (484 free) | |
 | Breathing + cycles + Solid reactive (no framebuffer) | 28120 (552 free) | |
@@ -103,10 +103,13 @@ This candidate matches the old native QMK defaults. They are applied on first bo
 
 ### Iris 5-layer (current candidate; official file is the CI hex)
 
+CI run [46800224010](https://github.com/sys7mfaul7/qmk-keyboards/actions/runs/46800224010) on branch `iris-rev6b-qmk-settings-cyan` (commit `8ef5d11`) succeeded. The release job was skipped because this is not `main`. Nothing here has been flashed.
+
 - File: `keebio_iris_rev6b_vial_cyan_qmksettings_5layer.hex` (same file for both halves; handedness is on the PCB).
-- Local avr-gcc 14.2 with digital rain included: 28916/28672 (244 over), so this configuration is intended for CI avr-gcc 15, which has been 576–598 bytes smaller on prior candidates.
+- CI avr-gcc 15: **28486/28672 (186 bytes free)**, sha256 `62e11f9aa4641cf03e5f2e035174d460c1e9401498726064d73d15e4cfa449d2`.
+- Local avr-gcc 14.2 is 28916/28672 (244 over) with the same sources, so the official file is the CI hex.
 - The current shipped 8-layer firmware `keebio_iris_rev6b_vial_shawn_lulu.hex` is left in place and must not be overwritten.
-- Earlier 5-layer and 7-layer candidate hexes on the machines are left in place under their existing names.
+- The previous 7-layer candidate hex is also left in place.
 
 ### Lulu (NKRO on by default; unchanged)
 
