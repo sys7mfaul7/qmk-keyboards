@@ -22,13 +22,13 @@ Layouts and keymaps for the Keebio Iris family. **Flashing is always done by han
 | Layer | Purpose | How it is reached (same keys on Lulu and Iris) |
 |---|---|---|
 | 0 | Base QWERTY | default |
-| 1 | F1-F10 / numpad / symbols | hold left inner thumb `LT(1,Space)`; `MO(7)` on its top-left key |
-| 2 | Nav / F1-F10 / clipboard / keypad `+ = -` | hold right inner thumb `LT(2,Backspace)`; `TG(7)` on both top outer keys; `MO(4)` on the right home-row `;` key |
+| 1 | F1-F10 / numpad / symbols | hold left inner thumb `LT(1,Space)` |
+| 2 | Nav / F1-F10 / clipboard / keypad `+ = -` | hold right inner thumb `LT(2,Backspace)`; `MO(4)` on the right home-row `;` key |
 | 3 | F11-F20 / mouse | on layer 1 hold the right inner thumb (`LT(3,Backspace)`), or on layer 2 hold the left inner thumb (`LT(3,Space)`); `DF(5)` on its top-left key |
 | 4 | Volume / scroll | hold `MO(4)` from layer 2 (hold Backspace, then the right home-row `;` key) |
 | 5 | Game (default layer) | `DF(5)` from layer 3; `DF(0)` on the left inner key (Esc position) returns |
 | 6 | Game nav | hold `MO(6)` on the right home-row outer key of layer 5 |
-| 7 | RGB / system / boot | `MO(7)` from layer 1, `TG(7)` from layer 2; `DF(0)` on both top outer keys; `QK_BOOT` on both inner keys |
+| 7 | RGB / system / boot | no key on layers 1 or 2 selects it any more; `DF(0)` on both top outer keys; `QK_BOOT` on both inner keys |
 
 There is no tri-layer logic: the Lulu keymap code has none (no `update_tri_layer` or `layer_state_set_user`), and Vial has no such setting.
 
@@ -58,7 +58,7 @@ bash scripts/ci-build-iris.sh
 Not done by CI or by any agent. Flash each half separately (both must run this firmware). Do not plug or unplug the TRRS cable while USB is connected.
 
 1. Plug USB into one half.
-2. Enter the bootloader: press the reset button on that half's PCB (or, from the current firmware, hit a `QK_BOOT` key: on this layout the two inner keys of layer 7, `MO(7)` from layer 1 or `TG(7)` from layer 2).
+2. Enter the bootloader: press the reset button on that half's PCB (or, from the current firmware, hit a `QK_BOOT` key: on this layout the layer 1 left-outer thumb and the layer 2 right-outer thumb).
 3. Flash, with `dfu-programmer` or `qmk flash`:
    ```bash
    dfu-programmer atmega32u4 erase --force
