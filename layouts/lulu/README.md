@@ -43,13 +43,13 @@ How to reach it: default.
 
 Each half has an I2C SSD1306 OLED (rotated 270° on this build); the screens sit in the gap between the halves and are not drawn here.
 
-### Layer 1 — Symbols / numpad
+### Layer 1 — F1–F10 / numpad / symbols
 
 How to reach it: hold left inner thumb `Spc/L1`.
 
 ```text
 ┌───────┬───────┬───────┬───────┬───────┬───────┐    ┌───────┬───────┬───────┬───────┬───────┬───────┐
-│  MO7  │   !   │   @   │   #   │   $   │   %   │    │   ^   │   &   │   *   │   P+  │   P-  │   P=  │
+│  MO7  │   F1  │   F2  │   F3  │   F4  │   F5  │    │   F6  │   F7  │   F8  │   F9  │  F10  │   P=  │
 ├───────┼───────┼───────┼───────┼───────┼───────┤    ├───────┼───────┼───────┼───────┼───────┼───────┤
 │  STab │   ~   │   P7  │   P8  │   P9  │   P0  │    │   {   │   [   │   ]   │   }   │  PScr │  Tab  │
 ├───────┼───────┼───────┼───────┼───────┼───────┤    ├───────┼───────┼───────┼───────┼───────┼───────┤
@@ -83,7 +83,7 @@ How to reach it: hold right inner thumb `Bspc/L2`.
 
 ### Layer 3 — F11–F20 / mouse
 
-How to reach it: from L1 hold `Bspc/L3`, or from L2 hold `Spc/L3`.
+How to reach it: both inner thumbs, either order: from L1 hold `Bspc/L3`, or from L2 hold `Spc/L3`.
 
 ```text
 ┌───────┬───────┬───────┬───────┬───────┬───────┐    ┌───────┬───────┬───────┬───────┬───────┬───────┐

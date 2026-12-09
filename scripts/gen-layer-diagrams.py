@@ -44,9 +44,9 @@ END = "<!-- layers:end -->"
 
 LAYERS_SHARED = [
     (0, "Base QWERTY", "default"),
-    (1, "Symbols / numpad", "hold left inner thumb `Spc/L1`"),
+    (1, "F1–F10 / numpad / symbols", "hold left inner thumb `Spc/L1`"),
     (2, "Nav / F1–F10 / clipboard", "hold right inner thumb `Bspc/L2`"),
-    (3, "F11–F20 / mouse", "from L1 hold `Bspc/L3`, or from L2 hold `Spc/L3`"),
+    (3, "F11–F20 / mouse", "both inner thumbs, either order: from L1 hold `Bspc/L3`, or from L2 hold `Spc/L3`"),
     (4, "Volume / scroll", "from L2 hold the right home-row `;` key (`MO4`)"),
     (5, "Game (default layer)", "`DF5` on layer 3 (top-left); `DF0` on Esc returns to base"),
     (6, "Game nav", "hold `MO6` on the right home-row outer key of layer 5"),

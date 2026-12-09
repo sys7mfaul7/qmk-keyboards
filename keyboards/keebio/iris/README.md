@@ -24,7 +24,7 @@ Layouts and keymaps for the Keebio Iris family. **Flashing is always done by han
 | Layer | Purpose | How it is reached (same keys on Lulu and Iris) |
 |---|---|---|
 | 0 | Base QWERTY | default |
-| 1 | Symbols / numpad | hold left inner thumb `LT(1,Space)`; `MO(7)` on its top-left key |
+| 1 | F1-F10 / numpad / symbols | hold left inner thumb `LT(1,Space)`; `MO(7)` on its top-left key |
 | 2 | Nav / F1-F10 / clipboard | hold right inner thumb `LT(2,Backspace)`; `TG(7)` on both top outer keys; `MO(4)` on the right home-row `;` key |
 | 3 | F11-F20 / mouse | on layer 1 hold the right inner thumb (`LT(3,Backspace)`), or on layer 2 hold the left inner thumb (`LT(3,Space)`); `DF(5)` on its top-left key |
 | 4 | Volume / scroll | hold `MO(4)` from layer 2 (hold Backspace, then the right home-row `;` key) |
@@ -32,7 +32,7 @@ Layouts and keymaps for the Keebio Iris family. **Flashing is always done by han
 | 6 | Game nav | hold `MO(6)` on the right home-row outer key of layer 5 |
 | 7 | RGB / system / boot | `MO(7)` from layer 1, `TG(7)` from layer 2; `DF(0)` on both top outer keys; `QK_BOOT` on both inner keys |
 
-There is no tri-layer logic: the Lulu keymap code has none (no `update_tri_layer` or `layer_state_set_user`), and Vial has no such setting.
+There is no tri-layer logic: the Lulu keymap code has none (no `update_tri_layer` or `layer_state_set_user`), and Vial has no such setting. Holding both inner thumbs, in either order, reaches layer 3 through the crossed `LT(3,...)` keys, so the F11–F20 row works with Vial alone (no special firmware). Layers 1 and 2 both carry F1–F10 on the number row. Layer 1 used to put `! @ # $ % ^ & *` on the number row (`Shift`+1..8) plus keypad `+` and `-`; those keys are gone from every layer. `! @ # $ % ^ & *` are still `Shift` + the base-layer number keys, and `-` / `+` (`Shift` + `=`) still work on the base layer. Only the keypad `+` / `-` keycodes (`KC_KP_PLUS`, `KC_KP_MINUS`) no longer exist on any layer.
 
 The ASCII diagrams below are generated from the Iris `.vil` (itself produced from the live Lulu export). The compiled `keymap_layers.inc` matches this file.
 
@@ -67,13 +67,13 @@ How to reach it: default.
                                 └───────┴───────┴───────┘    └───────┴───────┴───────┘
 ```
 
-### Layer 1 — Symbols / numpad
+### Layer 1 — F1–F10 / numpad / symbols
 
 How to reach it: hold left inner thumb `Spc/L1`.
 
 ```text
 ┌───────┬───────┬───────┬───────┬───────┬───────┐    ┌───────┬───────┬───────┬───────┬───────┬───────┐
-│  MO7  │   !   │   @   │   #   │   $   │   %   │    │   ^   │   &   │   *   │   P+  │   P-  │   P=  │
+│  MO7  │   F1  │   F2  │   F3  │   F4  │   F5  │    │   F6  │   F7  │   F8  │   F9  │  F10  │   P=  │
 ├───────┼───────┼───────┼───────┼───────┼───────┤    ├───────┼───────┼───────┼───────┼───────┼───────┤
 │  STab │   ~   │   P7  │   P8  │   P9  │   P0  │    │   {   │   [   │   ]   │   }   │  PScr │  Tab  │
 ├───────┼───────┼───────┼───────┼───────┼───────┤    ├───────┼───────┼───────┼───────┼───────┼───────┤
@@ -107,7 +107,7 @@ How to reach it: hold right inner thumb `Bspc/L2`.
 
 ### Layer 3 — F11–F20 / mouse
 
-How to reach it: from L1 hold `Bspc/L3`, or from L2 hold `Spc/L3`.
+How to reach it: both inner thumbs, either order: from L1 hold `Bspc/L3`, or from L2 hold `Spc/L3`.
 
 ```text
 ┌───────┬───────┬───────┬───────┬───────┬───────┐    ┌───────┬───────┬───────┬───────┬───────┬───────┐

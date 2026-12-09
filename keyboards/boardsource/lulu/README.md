@@ -25,7 +25,7 @@ The diagrams below are generated from the live `.vil`.
 | Layer | Purpose | How it is reached |
 |---|---|---|
 | 0 | Base QWERTY | default |
-| 1 | Symbols / numpad | hold left inner thumb `LT(1,Space)`; `MO(7)` on its top-left key |
+| 1 | F1–F10 / numpad / symbols | hold left inner thumb `LT(1,Space)`; `MO(7)` on its top-left key |
 | 2 | Nav / F1–F10 / clipboard | hold right inner thumb `LT(2,Backspace)`; `TG(7)` on both top outer keys; `MO(4)` on the right home-row `;` key |
 | 3 | F11–F20 / mouse | on layer 1 hold the right inner thumb (`LT(3,Backspace)`), or on layer 2 hold the left inner thumb (`LT(3,Space)`); `DF(5)` on its top-left key |
 | 4 | Volume / scroll | hold `MO(4)` from layer 2 (hold Backspace, then the right home-row `;` key) |
@@ -33,7 +33,9 @@ The diagrams below are generated from the live `.vil`.
 | 6 | Game nav | hold `MO(6)` on the right home-row outer key of layer 5 |
 | 7 | RGB / system / boot | `MO(7)` from layer 1, `TG(7)` from layer 2; `DF(0)` on both top outer keys; `QK_BOOT` on both inner keys (Esc / Enter) |
 
-There is no tri-layer logic (`update_tri_layer` / `layer_state_set_user` are not used). The live `.vil` has no combos, tap dance, macros, or key overrides configured.
+There is no tri-layer logic (`update_tri_layer` / `layer_state_set_user` are not used). Holding both inner thumbs, in either order, reaches layer 3 through the crossed `LT(3,...)` keys, so the F11–F20 row works with Vial alone. Layers 1 and 2 both carry F1–F10 on the number row. Layer 1 used to put `! @ # $ % ^ & *` on the number row (`Shift`+1..8) plus keypad `+` and `-`; those keys are gone from every layer of the live `.vil`. `! @ # $ % ^ & *` are still `Shift` + the base-layer number keys, and `-` / `+` (`Shift` + `=`) still work on the base layer. Only the keypad `+` / `-` keycodes (`KC_KP_PLUS`, `KC_KP_MINUS`) no longer exist on any layer.
+
+The compiled `keymap.c` (still the older map) got the same change in its own terms: layer 1's number row is F1–F10, layer 4 (reached from layer 1 with the right inner thumb) now has F11–F20 instead of F1–F10, and layer 2's left inner thumb is `LT(4,Space)` so layer 4 is reachable in either order. Other keys are unchanged. The live `.vil` has no combos, tap dance, macros, or key overrides configured.
 
 ### Notable keys
 
@@ -76,13 +78,13 @@ How to reach it: default.
 
 Each half has an I2C SSD1306 OLED (rotated 270° on this build); the screens sit in the gap between the halves and are not drawn here.
 
-### Layer 1 — Symbols / numpad
+### Layer 1 — F1–F10 / numpad / symbols
 
 How to reach it: hold left inner thumb `Spc/L1`.
 
 ```text
 ┌───────┬───────┬───────┬───────┬───────┬───────┐    ┌───────┬───────┬───────┬───────┬───────┬───────┐
-│  MO7  │   !   │   @   │   #   │   $   │   %   │    │   ^   │   &   │   *   │   P+  │   P-  │   P=  │
+│  MO7  │   F1  │   F2  │   F3  │   F4  │   F5  │    │   F6  │   F7  │   F8  │   F9  │  F10  │   P=  │
 ├───────┼───────┼───────┼───────┼───────┼───────┤    ├───────┼───────┼───────┼───────┼───────┼───────┤
 │  STab │   ~   │   P7  │   P8  │   P9  │   P0  │    │   {   │   [   │   ]   │   }   │  PScr │  Tab  │
 ├───────┼───────┼───────┼───────┼───────┼───────┤    ├───────┼───────┼───────┼───────┼───────┼───────┤
@@ -116,7 +118,7 @@ How to reach it: hold right inner thumb `Bspc/L2`.
 
 ### Layer 3 — F11–F20 / mouse
 
-How to reach it: from L1 hold `Bspc/L3`, or from L2 hold `Spc/L3`.
+How to reach it: both inner thumbs, either order: from L1 hold `Bspc/L3`, or from L2 hold `Spc/L3`.
 
 ```text
 ┌───────┬───────┬───────┬───────┬───────┬───────┐    ┌───────┬───────┬───────┬───────┬───────┬───────┐
