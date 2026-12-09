@@ -15,7 +15,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_LALT,         KC_LSFT,         LT(1,KC_SPC),    LT(2,KC_BSPC),   KC_RSFT,         KC_RALT
     ),
     [1] = LAYOUT(
-        LSFT(KC_MINS),     LSFT(KC_1),      LSFT(KC_2),      LSFT(KC_3),      LSFT(KC_4),      LSFT(KC_5),      LSFT(KC_6),      LSFT(KC_7),      LSFT(KC_8),      KC_PPLS,         KC_PMNS,         KC_PEQL,        
+        LSFT(KC_MINS),     KC_F1,           KC_F2,           KC_F3,           KC_F4,           KC_F5,           KC_F6,           KC_F7,           KC_F8,           KC_F9,           KC_F10,          KC_PEQL,        
         LSFT(KC_TAB),    LSFT(KC_GRV),    KC_P7,           KC_P8,           KC_P9,           KC_P0,           LSFT(KC_LBRC),   KC_LBRC,         KC_RBRC,         LSFT(KC_RBRC),   KC_PSCR,         KC_TAB,         
         LGUI_T(KC_BSLS), KC_GRV,          KC_P4,           KC_P5,           KC_P6,           KC_SPC,          _______,         _______,         _______,         _______,         LSFT(KC_SCLN),   RGUI_T(KC_QUOT),
         KC_LCTL,         KC_COMM,         KC_P1,           KC_P2,           KC_P3,           KC_PDOT,         _______,         _______,         LSFT(KC_COMM),   LSFT(KC_9),      LSFT(KC_0),      LSFT(KC_DOT),    KC_SLSH,         KC_RCTL,        
