@@ -26,16 +26,16 @@ The diagrams below are generated from the live `.vil`.
 |---|---|---|
 | 0 | Base QWERTY | default |
 | 1 | F1–F10 / numpad / symbols | hold left inner thumb `LT(1,Space)`; `MO(7)` on its top-left key |
-| 2 | Nav / F1–F10 / clipboard | hold right inner thumb `LT(2,Backspace)`; `TG(7)` on both top outer keys; `MO(4)` on the right home-row `;` key |
+| 2 | Nav / F1–F10 / clipboard / keypad `+ = -` | hold right inner thumb `LT(2,Backspace)`; `TG(7)` on both top outer keys; `MO(4)` on the right home-row `;` key |
 | 3 | F11–F20 / mouse | on layer 1 hold the right inner thumb (`LT(3,Backspace)`), or on layer 2 hold the left inner thumb (`LT(3,Space)`); `DF(5)` on its top-left key |
 | 4 | Volume / scroll | hold `MO(4)` from layer 2 (hold Backspace, then the right home-row `;` key) |
 | 5 | Game (default layer) | `DF(5)` from layer 3; `DF(0)` on the left inner key (Esc position) returns |
 | 6 | Game nav | hold `MO(6)` on the right home-row outer key of layer 5 |
 | 7 | RGB / system / boot | `MO(7)` from layer 1, `TG(7)` from layer 2; `DF(0)` on both top outer keys; `QK_BOOT` on both inner keys (Esc / Enter) |
 
-There is no tri-layer logic (`update_tri_layer` / `layer_state_set_user` are not used). Holding both inner thumbs, in either order, reaches layer 3 through the crossed `LT(3,...)` keys, so the F11–F20 row works with Vial alone. Layers 1 and 2 both carry F1–F10 on the number row. Layer 1 used to put `! @ # $ % ^ & *` on the number row (`Shift`+1..8) plus keypad `+` and `-`; those keys are gone from every layer of the live `.vil`. `! @ # $ % ^ & *` are still `Shift` + the base-layer number keys, and `-` / `+` (`Shift` + `=`) still work on the base layer. Only the keypad `+` / `-` keycodes (`KC_KP_PLUS`, `KC_KP_MINUS`) no longer exist on any layer.
+There is no tri-layer logic (`update_tri_layer` / `layer_state_set_user` are not used). Holding both inner thumbs, in either order, reaches layer 3 through the crossed `LT(3,...)` keys, so the F11–F20 row works with Vial alone. Layers 1 and 2 both carry F1–F10 on the number row. Layer 1 used to put `! @ # $ % ^ & *` on the number row (`Shift`+1..8) plus keypad `+` and `-`; the shifted symbols are gone from every layer of the live `.vil`. `! @ # $ % ^ & *` are still `Shift` + the base-layer number keys, and `-` / `+` (`Shift` + `=`) still work on the base layer. The keypad `+` and `-` that sat on layer 1 now live on layer 2, left column: `Q` = keypad `+`, `A` = keypad `=`, `Z` = keypad `-`.
 
-The compiled `keymap.c` (still the older map) got the same change in its own terms: layer 1's number row is F1–F10, layer 4 (reached from layer 1 with the right inner thumb) now has F11–F20 instead of F1–F10, and layer 2's left inner thumb is `LT(4,Space)` so layer 4 is reachable in either order. Other keys are unchanged. The live `.vil` has no combos, tap dance, macros, or key overrides configured.
+The compiled `keymap.c` (still an older map) got the same scheme in its own terms: layer 1's number row is F1–F10, layer 2 has keypad `+ = -` on `Q`/`A`/`Z` (it replaces `<`, the home-row `Shift` and `>` there; `<` and `>` are still on layer 1), `LT(3,Backspace)` on layer 1 and `LT(3,Space)` on layer 2 reach layer 3 (F11–F20 / mouse) in either order, and `MO(4)` on layer 2 `;` reaches layer 4 (F-keys / keypad ops). Other keys are unchanged.
 
 ### Notable keys
 
@@ -97,7 +97,7 @@ How to reach it: hold left inner thumb `Spc/L1`.
                         └───────┴───────┴───────┴───────┘    └───────┴───────┴───────┴───────┘
 ```
 
-### Layer 2 — Nav / F1–F10 / clipboard
+### Layer 2 — Nav / F1–F10 / clipboard / keypad `+ = -`
 
 How to reach it: hold right inner thumb `Bspc/L2`.
 
@@ -105,11 +105,11 @@ How to reach it: hold right inner thumb `Bspc/L2`.
 ┌───────┬───────┬───────┬───────┬───────┬───────┐    ┌───────┬───────┬───────┬───────┬───────┬───────┐
 │  TG7  │   F1  │   F2  │   F3  │   F4  │   F5  │    │   F6  │   F7  │   F8  │   F9  │  F10  │  TG7  │
 ├───────┼───────┼───────┼───────┼───────┼───────┤    ├───────┼───────┼───────┼───────┼───────┼───────┤
-│   ▽   │   ▽   │   {   │   [   │   ]   │   }   │    │   ^C  │  PgDn │  PgUp │   ^X  │   ^V  │  STab │
+│   ▽   │   P+  │   {   │   [   │   ]   │   }   │    │   ^C  │  PgDn │  PgUp │   ^X  │   ^V  │  STab │
 ├───────┼───────┼───────┼───────┼───────┼───────┤    ├───────┼───────┼───────┼───────┼───────┼───────┤
-│ GUI/\ │   ▽   │  LAlt │  LCtl │  LSft │  Bspc │    │  Left │  Down │   Up  │  Rght │  MO4  │ GUI/' │
+│ GUI/\ │   P=  │  LAlt │  LCtl │  LSft │  Bspc │    │  Left │  Down │   Up  │  Rght │  MO4  │ GUI/' │
 ├───────┼───────┼───────┼───────┼───────┼───────┼───────┐    ┌───────┼───────┼───────┼───────┼───────┼───────┼───────┤
-│   ▽   │   ▽   │   <   │   (   │   )   │   >   │   ▽   │    │   ▽   │  Del  │  Home │  End  │  Bspc │   ^Z  │   ▽   │
+│   ▽   │   P-  │   <   │   (   │   )   │   >   │   ▽   │    │   ▽   │  Del  │  Home │  End  │  Bspc │   ^Z  │   ▽   │
 └───────┴───────┴───────┴───────┴───────┴───────┴───────┘    └───────┴───────┴───────┴───────┴───────┴───────┴───────┘
                         ┌───────┬───────┬───────┬───────┐    ┌───────┬───────┬───────┬───────┐
                         │   ▽   │   ▽   │   ▽   │ Spc/L3│    │   ▽   │   ▽   │   ▽   │   ▽   │
