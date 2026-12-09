@@ -36,17 +36,17 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
               _______,       KC_TILD,         KC_P7,         KC_P8,         KC_P9,         KC_P0,         KC_LPRN,       KC_LBRC,       KC_LCBR,         KC_LT,       KC_PPLS,       _______,
               _______,        KC_GRV,         KC_P4,         KC_P5,         KC_P6,        KC_SPC,         _______,       _______,       _______,       _______,       KC_PEQL,       _______,
               _______, LSFT(KC_COMM),         KC_P1,         KC_P2,         KC_P3,       KC_PDOT,       _______,       _______,       KC_RPRN,       KC_RBRC,       KC_RCBR,         KC_GT,       KC_PMNS,       _______,
-                                        XXXXXXX,       _______,       _______,       _______,   LT(4,KC_BSPC),       _______,       _______,       XXXXXXX
+                                        XXXXXXX,       _______,       _______,       _______,   LT(3,KC_BSPC),       _______,       _______,       XXXXXXX
     ),
-    // 2: Nav / F1-F10 / clipboard
+    // 2: Nav / F1-F10 / clipboard / keypad + = - on Q/A/Z
     [_NAV_FN] = LAYOUT(
               _______,         KC_F1,         KC_F2,         KC_F3,         KC_F4,         KC_F5,           KC_F6,         KC_F7,         KC_F8,         KC_F9,        KC_F10,         DF(7),
-              _______, LSFT(KC_COMM), LSFT(KC_LBRC),       KC_LBRC,       KC_LPRN, LCTL(KC_PPLS),      RCTL(KC_C),       KC_PGDN,       KC_PGUP,    RCTL(KC_X),    RCTL(KC_V),       _______,
-              _______,       KC_LSFT,       KC_LALT,       KC_LCTL,       KC_LGUI,  LCTL(KC_EQL),         KC_LEFT,       KC_DOWN,         KC_UP,       KC_RGHT,         MO(3),       _______,
-              _______,  LSFT(KC_DOT), LSFT(KC_RBRC),       KC_RBRC,       KC_RPRN, LCTL(KC_PMNS),       _______,       _______,        KC_DEL,       KC_HOME,        KC_END,       KC_BSPC,    RCTL(KC_Z),       _______,
-                                        XXXXXXX,       _______,       _______,   LT(4,KC_SPC),         _______,       _______,       _______,       XXXXXXX
+              _______, KC_PPLS,       LSFT(KC_LBRC),       KC_LBRC,       KC_LPRN, LCTL(KC_PPLS),      RCTL(KC_C),       KC_PGDN,       KC_PGUP,    RCTL(KC_X),    RCTL(KC_V),       _______,
+              _______,       KC_PEQL,       KC_LALT,       KC_LCTL,       KC_LGUI,  LCTL(KC_EQL),         KC_LEFT,       KC_DOWN,         KC_UP,       KC_RGHT,         MO(4),       _______,
+              _______,  KC_PMNS,      LSFT(KC_RBRC),       KC_RBRC,       KC_RPRN, LCTL(KC_PMNS),       _______,       _______,        KC_DEL,       KC_HOME,        KC_END,       KC_BSPC,    RCTL(KC_Z),       _______,
+                                        XXXXXXX,       _______,       _______,   LT(3,KC_SPC),         _______,       _______,       _______,       XXXXXXX
     ),
-    // 3: F11-F20 / mouse
+    // 3: F11-F20 / mouse (both inner thumbs, either order)
     [_MOUSE] = LAYOUT(
                 DF(5),        KC_F11,        KC_F12,        KC_F13,        KC_F14,        KC_F15,          KC_F16,        KC_F17,        KC_F18,        KC_F19,        KC_F20,       _______,
               _______,       _______,       _______,       _______,       _______,       _______,         MS_WHLL,       MS_WHLD,       MS_WHLU,       MS_WHLR,       _______,       _______,
@@ -54,9 +54,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
               _______,       _______,       _______,       _______,       _______,       MS_BTN2,       _______,       _______, RCTL(KC_PEQL), RCTL(KC_PPLS), RCTL(KC_PMNS),       _______,       _______,       _______,
                                         XXXXXXX,       _______,       _______,       _______,         _______,       _______,       _______,       XXXXXXX
     ),
-    // 4: F11-F20 / keypad ops (L1 + right inner thumb, or L2 + left inner thumb)
+    // 4: F-keys / keypad ops (MO(4) from layer 2)
     [_FN_KEYPAD] = LAYOUT(
-        _______,  KC_F11,  KC_F12,  KC_F13,  KC_F14,  KC_F15,    KC_F16,  KC_F17,  KC_F18,  KC_F19,  KC_F20,  KC_NUM,
+        _______,   KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,     KC_F6,   KC_F7,   KC_F8,   KC_F9,  KC_F10,  KC_NUM,
         _______, _______, _______, _______, _______, _______,    KC_DLR, KC_COMM,  KC_DOT, KC_HASH, KC_PERC, _______,
         _______, _______, _______, _______, _______, _______,   KC_PEQL, KC_PPLS, KC_PMNS, KC_PAST, KC_PSLS, _______,
         _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, KC_QUES, _______,
