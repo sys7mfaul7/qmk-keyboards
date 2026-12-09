@@ -47,7 +47,7 @@ How to reach it: hold left inner thumb `Spc/L1`.
 
 ```text
 ┌───────┬───────┬───────┬───────┬───────┬───────┐    ┌───────┬───────┬───────┬───────┬───────┬───────┐
-│  MO7  │   F1  │   F2  │   F3  │   F4  │   F5  │    │   F6  │   F7  │   F8  │   F9  │  F10  │   P=  │
+│   _   │   F1  │   F2  │   F3  │   F4  │   F5  │    │   F6  │   F7  │   F8  │   F9  │  F10  │   P=  │
 ├───────┼───────┼───────┼───────┼───────┼───────┤    ├───────┼───────┼───────┼───────┼───────┼───────┤
 │  STab │   ~   │   P7  │   P8  │   P9  │   P0  │    │   {   │   [   │   ]   │   }   │  PScr │  Tab  │
 ├───────┼───────┼───────┼───────┼───────┼───────┤    ├───────┼───────┼───────┼───────┼───────┼───────┤
@@ -56,7 +56,7 @@ How to reach it: hold left inner thumb `Spc/L1`.
 │  LCtl │   ,   │   P1  │   P2  │   P3  │   P.  │   ▽   │    │   ▽   │   <   │   (   │   )   │   >   │   /   │  RCtl │
 └───────┴───────┴───────┴───────┴───────┴───────┴───────┘    └───────┴───────┴───────┴───────┴───────┴───────┴───────┘
                                 ┌───────┬───────┬───────┐    ┌───────┬───────┬───────┐
-                                │   ▽   │   ▽   │   ▽   │    │Bspc/L3│   ▽   │   ▽   │
+                                │  BOOT │   ▽   │   ▽   │    │Bspc/L3│   ▽   │   ▽   │
                                 └───────┴───────┴───────┘    └───────┴───────┴───────┘
 ```
 
@@ -66,7 +66,7 @@ How to reach it: hold right inner thumb `Bspc/L2`.
 
 ```text
 ┌───────┬───────┬───────┬───────┬───────┬───────┐    ┌───────┬───────┬───────┬───────┬───────┬───────┐
-│  TG7  │   F1  │   F2  │   F3  │   F4  │   F5  │    │   F6  │   F7  │   F8  │   F9  │  F10  │  TG7  │
+│   ▽   │   F1  │   F2  │   F3  │   F4  │   F5  │    │   F6  │   F7  │   F8  │   F9  │  F10  │   +   │
 ├───────┼───────┼───────┼───────┼───────┼───────┤    ├───────┼───────┼───────┼───────┼───────┼───────┤
 │   ▽   │   P+  │   {   │   [   │   ]   │   }   │    │   ^C  │  PgDn │  PgUp │   ^X  │   ^V  │  STab │
 ├───────┼───────┼───────┼───────┼───────┼───────┤    ├───────┼───────┼───────┼───────┼───────┼───────┤
@@ -75,7 +75,7 @@ How to reach it: hold right inner thumb `Bspc/L2`.
 │   ▽   │   P-  │   <   │   (   │   )   │   >   │   ▽   │    │   ▽   │  Del  │  Home │  End  │  Bspc │   ^Z  │   ▽   │
 └───────┴───────┴───────┴───────┴───────┴───────┴───────┘    └───────┴───────┴───────┴───────┴───────┴───────┴───────┘
                                 ┌───────┬───────┬───────┐    ┌───────┬───────┬───────┐
-                                │   ▽   │   ▽   │ Spc/L3│    │   ▽   │   ▽   │   ▽   │
+                                │   ▽   │   ▽   │ Spc/L3│    │   ▽   │   ▽   │  BOOT │
                                 └───────┴───────┴───────┘    └───────┴───────┴───────┘
 ```
 
@@ -157,7 +157,7 @@ How to reach it: hold `MO6` on the right home-row outer key of layer 5.
 
 ### Layer 7 — RGB / system / boot
 
-How to reach it: `MO7` from layer 1, `TG7` from layer 2; `QK_BOOT` on Esc/Enter.
+How to reach it: no key on layers 1 or 2 selects it any more (the `MO(7)` / `TG(7)` corners were replaced to match the live 6b); `QK_BOOT` on Esc/Enter.
 
 ```text
 ┌───────┬───────┬───────┬───────┬───────┬───────┐    ┌───────┬───────┬───────┬───────┬───────┬───────┐
@@ -175,3 +175,5 @@ How to reach it: `MO7` from layer 1, `TG7` from layer 2; `QK_BOOT` on Esc/Enter.
 ```
 
 <!-- layers:end -->
+
+Layers 1 and 2 now match the live 6b Vial screenshots (2026-12-09): layer 1 top-left is `LSFT(KC_MINS)` (underscore), layer 2 top-left is transparent, layer 2 top-right is `LSFT(KC_EQL)` (plus). The old `MO(7)` / `TG(7)` corner keys are gone, so on this 8-layer map layer 7 (RGB / system, and its `QK_BOOT` on the inner Esc/Enter keys) can no longer be reached from layers 1 and 2; `QK_BOOT` is now on the layer 1 left-outer thumb and the layer 2 right-outer thumb.
