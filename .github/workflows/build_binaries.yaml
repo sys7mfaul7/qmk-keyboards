@@ -137,9 +137,48 @@ jobs:
           path: keebio_iris_rev6b_vial_shawn_lulu.hex
           if-no-files-found: error
 
+  iris-rev7:
+    name: Iris Rev 7 (Vial)
+    runs-on: ubuntu-latest
+    container: ghcr.io/qmk/qmk_cli:latest
+    steps:
+      - name: Checkout userspace
+        uses: actions/checkout@v6
+
+      - name: Checkout vial-qmk
+        uses: actions/checkout@v6
+        with:
+          repository: vial-kb/vial-qmk
+          ref: dd43959ae5c08d8a28d38a1acf7b04e86b14a344
+          path: vial-qmk
+          submodules: recursive
+
+      - name: Install QMK CLI dependencies
+        run: pip install -r vial-qmk/requirements.txt
+
+      - name: Configure QMK CLI
+        run: qmk config user.qmk_home="${GITHUB_WORKSPACE}/vial-qmk"
+
+      - name: Install Iris Rev 7 keymap and apply EEPROM-check patch
+        run: |
+          bash scripts/apply-vial-macro-eeprom-patch.sh vial-qmk
+          mkdir -p vial-qmk/keyboards/keebio/iris/keymaps/shawn_rev7_vial
+          cp -a keyboards/keebio/iris/keymaps/shawn_rev7_vial/. \
+            vial-qmk/keyboards/keebio/iris/keymaps/shawn_rev7_vial/
+
+      - name: Build Iris Rev 7 hex (build only, never flashes)
+        run: bash scripts/ci-build-iris-rev7.sh
+
+      - name: Upload Iris Rev 7 firmware
+        uses: actions/upload-artifact@v7
+        with:
+          name: Firmware-Iris-rev7
+          path: keebio_iris_rev7_vial_cyan.hex
+          if-no-files-found: error
+
   release:
     name: Publish release
-    needs: [qmk, vial, iris]
+    needs: [qmk, vial, iris, iris-rev7]
     if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))
     runs-on: ubuntu-latest
     permissions:
